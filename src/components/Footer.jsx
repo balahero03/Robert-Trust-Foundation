@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import logo from '../assets/robert_trust_logo.jpeg'
 import './Footer.css'
 
+// Placeholder: replace with the Trust's Instagram profile URL
+const INSTAGRAM_URL = '#'
+
 function Footer() {
   return (
     <footer className="footer">
@@ -12,6 +15,15 @@ function Footer() {
             <h3>The Roberts Charitable Trust</h3>
           </div>
           <p>Expanding the love boundaries through care, education, and opportunity for children.</p>
+          <div className="footer-social">
+            <a href={INSTAGRAM_URL} className="footer-social-link" aria-label="Follow us on Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" className="footer-social-dot" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div>
           <h4>Links</h4>
@@ -21,6 +33,7 @@ function Footer() {
             <li><Link to="/impact">Impact</Link></li>
             <li><Link to="/recognition">Recognition</Link></li>
             <li><Link to="/volunteer">Volunteer</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
         <div>

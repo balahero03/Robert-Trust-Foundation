@@ -1,0 +1,30 @@
+.mended-heart {
+  background: var(--light-blue);
+  padding: 80px 0;
+  text-align: center;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+.mended-heart-inner { display: flex; flex-direction: column; align-items: center; }
+.mended-heart-art {
+  width: 140px;
+  margin-bottom: 24px;
+  animation: mended-heart-float 3.2s ease-in-out infinite;
+}
+.mended-heart-shape { fill: var(--butter-yellow); stroke: var(--dark-navy); stroke-width: 3; }
+.mended-heart-plaster { fill: var(--white); stroke: var(--dark-navy); stroke-width: 2; }
+.mended-heart-pad { fill: var(--pastel-blue); stroke: var(--dark-navy); stroke-width: 2; }
+.mended-heart-art circle { fill: var(--golden-brown); }
+.mended-heart h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; max-width: 620px; margin-bottom: 14px; }
+.mended-heart-text { color: #3c5574; max-width: 520px; line-height: 1.7; }
+.mended-heart-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+
+@keyframes mended-heart-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mended-heart-art { animation: none; }
+}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SmartImage from '../components/SmartImage.jsx'
 
 // Set `img` to a path in /public (e.g. '/media/award-1.jpg') to replace a placeholder
 const awards = [
@@ -24,12 +25,6 @@ const honours = [
   { type: 'Nominated', source: 'Vikatan Digital Awards 2025', text: 'I was honoured to be nominated as the BEST IMPACT CREATOR at the Vikatan Digital Awards, 2025.', img: null },
 ]
 
-function Photo({ src, alt, className }) {
-  return src
-    ? <img src={src} alt={alt} className={className} />
-    : <div className={`img-placeholder ${className}`} role="img" aria-label={`${alt} (image coming soon)`}>📷<span>Image placeholder</span></div>
-}
-
 function Recognition() {
   return (
     <>
@@ -52,7 +47,7 @@ function Recognition() {
             {awards.map((a, i) => (
               <article key={a.title} className={`award-row ${i % 2 ? 'award-row-flip' : ''}`}>
                 <div className="award-photo">
-                  <Photo src={a.img} alt={a.title} className="award-img" />
+                  <SmartImage src={a.img} alt={a.title} className="award-img" />
                   <span className="award-ribbon">🏆</span>
                 </div>
                 <div className="award-body">
@@ -75,7 +70,7 @@ function Recognition() {
           <div className="honour-grid">
             {honours.map((h) => (
               <article key={h.text} className="honour-card">
-                <Photo src={h.img} alt={h.source} className="honour-img" />
+                <SmartImage src={h.img} alt={h.source} className="honour-img" />
                 <div className="honour-body">
                   <span className={`honour-chip chip-${h.type.toLowerCase()}`}>{h.type}</span>
                   <h3>{h.source}</h3>

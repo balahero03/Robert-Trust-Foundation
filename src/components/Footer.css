@@ -16,6 +16,23 @@
 .footer p { font-size: 14px; line-height: 1.7; color: var(--pastel-blue); margin-bottom: 4px; }
 .footer ul li { margin-bottom: 8px; }
 .footer ul li a { font-size: 14px; }
+.footer-social { display: flex; gap: 10px; margin-top: 16px; }
+.footer-social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--pastel-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pastel-blue);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.footer-social-link:hover { background: var(--butter-yellow); border-color: var(--butter-yellow); color: var(--dark-navy); }
+.footer-social-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.footer-social-link .footer-social-dot { fill: currentColor; stroke: none; }
+.footer ul li a:hover { color: var(--butter-yellow); }
+
 .footer-bottom {
   text-align: center;
   margin-top: 40px;

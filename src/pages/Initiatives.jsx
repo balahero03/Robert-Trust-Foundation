@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SmartImage from '../components/SmartImage.jsx'
 import storyImage1 from '../assets/initiatives/education-story-1.png'
 import storyImage2 from '../assets/initiatives/education-story-2.png'
 import bajjiShop from '../assets/initiatives/bajji-shop.png'
@@ -80,7 +81,7 @@ function Initiatives() {
               <div key={s.title} className="card card-white card-hover story-card">
                 <div className="story-images">
                   {s.images.map((img, i) => (
-                    <img key={i} src={img} alt="" />
+                    <SmartImage key={i} src={img} alt={s.title} />
                   ))}
                 </div>
                 <h3>{s.title}</h3>

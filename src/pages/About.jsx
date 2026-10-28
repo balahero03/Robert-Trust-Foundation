@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SmartImage from '../components/SmartImage.jsx'
 
 const values = [
   { icon: '❤️', title: 'Compassion', text: 'We lead with love and treat every child and family with dignity.' },
@@ -54,10 +55,10 @@ function About() {
           </div>
           <div className="founder-photos">
             <figure className="photo-polaroid">
-              <img src="/media/image1.png" alt="Shalini Robert" />
+              <SmartImage src="/media/image1.png" alt="Shalini Robert" loading="eager" />
             </figure>
             <figure className="photo-arch">
-              <img src="/media/image2.png" alt="Shalini Robert at work" />
+              <SmartImage src="/media/image2.png" alt="Shalini Robert at work" loading="eager" />
             </figure>
           </div>
         </div>

@@ -1,3 +1,6 @@
+import { useFormSubmit } from '../hooks/useFormSubmit.js'
+import FormStatus, { SubmitButton } from '../components/FormStatus.jsx'
+
 const faqs = [
   { q: 'Do I need any prior experience?', a: 'No. We welcome everyone with a willing heart. We will guide you through orientation and on-the-job support.' },
   { q: 'How much time do I need to commit?', a: 'As little as a few hours a month. You can choose roles that match your schedule.' },
@@ -6,9 +9,7 @@ const faqs = [
 ]
 
 function Volunteer() {
-  function handleSubmit(e) {
-    e.preventDefault()
-  }
+  const { status, handleSubmit } = useFormSubmit()
 
   return (
     <>
@@ -37,25 +38,26 @@ function Volunteer() {
             </ul>
           </div>
 
-          <form className="form-card" onSubmit={handleSubmit}>
+          <form className="form-card" onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
+            <input type="hidden" name="form" value="volunteer" />
             <label>
               Full Name
-              <input type="text" placeholder="Your name" required />
+              <input type="text" name="name" placeholder="Your name" required />
             </label>
             <div className="form-row">
               <label>
                 Email
-                <input type="email" placeholder="you@example.com" required />
+                <input type="email" name="email" placeholder="you@example.com" required />
               </label>
               <label>
                 Phone
-                <input type="tel" placeholder="+91 00000 00000" />
+                <input type="tel" name="phone" placeholder="+91 00000 00000" />
               </label>
             </div>
             <div className="form-row">
               <label>
                 Area of Interest
-                <select defaultValue="">
+                <select name="interest" defaultValue="">
                   <option value="" disabled>Select an area</option>
                   <option>Tutoring & Mentoring</option>
                   <option>Health Camps</option>
@@ -65,7 +67,7 @@ function Volunteer() {
               </label>
               <label>
                 Availability
-                <select defaultValue="">
+                <select name="availability" defaultValue="">
                   <option value="" disabled>Select availability</option>
                   <option>Weekdays</option>
                   <option>Weekends</option>
@@ -76,9 +78,10 @@ function Volunteer() {
             </div>
             <label>
               Message
-              <textarea rows="4" placeholder="Tell us how you'd like to help" />
+              <textarea name="message" rows="4" placeholder="Tell us how you'd like to help" />
             </label>
-            <button type="submit" className="btn btn-primary">Sign Up to Volunteer</button>
+            <FormStatus status={status} successText="Thank you for signing up! Our volunteer coordinator will reach out within a few days." />
+            <SubmitButton status={status}>Sign Up to Volunteer</SubmitButton>
           </form>
         </div>
       </section>

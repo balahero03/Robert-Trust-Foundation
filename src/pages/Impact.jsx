@@ -14,6 +14,7 @@ const highlights = [
   { icon: '🏠', title: 'Safe Homes & Care', text: 'Safe housing, healthcare, and everyday support for families facing hardship.', accent: 'var(--golden-brown)' },
 ]
 
+// Add `img: '/media/your-photo.jpg'` to a story to show a photo behind its quote
 const stories = [
   { quote: 'The scholarship helped me finish school. Today I am the first in my family to go to college.', name: 'Student Name', role: 'Scholarship Recipient' },
   { quote: 'The health camp caught my son’s illness early. We are grateful for the care we received.', name: 'Parent Name', role: 'Health Camp Beneficiary' },
@@ -81,9 +82,9 @@ function Impact() {
               <div
                 key={i}
                 className="quote-card"
-                style={{
-                  backgroundImage: `linear-gradient(180deg, rgba(25,54,91,0.15), rgba(25,54,91,0.88)), url(https://picsum.photos/seed/impact-${i}/500/500)`,
-                }}
+                style={s.img ? {
+                  backgroundImage: `linear-gradient(180deg, rgba(25,54,91,0.15), rgba(25,54,91,0.88)), url(${s.img})`,
+                } : undefined}
               >
                 <blockquote>{s.quote}</blockquote>
                 <p className="quote-name">{s.name}</p>

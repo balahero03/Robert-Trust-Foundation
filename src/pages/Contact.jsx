@@ -1,33 +1,38 @@
+import { useFormSubmit } from '../hooks/useFormSubmit.js'
+import FormStatus, { SubmitButton } from '../components/FormStatus.jsx'
+
 function Contact() {
-  function handleSubmit(e) {
-    e.preventDefault()
-  }
+  const { status, handleSubmit } = useFormSubmit()
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
+          <p className="section-label">Get In Touch</p>
           <h1>Contact Us</h1>
           <p>We'd love to hear from you. Reach out with questions, ideas, or support.</p>
+          <span className="page-hero-accent" />
         </div>
       </section>
 
       <section className="section">
         <div className="container contact-grid">
-          <form className="form-card" onSubmit={handleSubmit}>
+          <form className="form-card" onSubmit={handleSubmit} aria-busy={status === 'submitting'}>
+            <input type="hidden" name="form" value="contact" />
             <label>
               Full Name
-              <input type="text" placeholder="Your name" required />
+              <input type="text" name="name" placeholder="Your name" required />
             </label>
             <label>
               Email
-              <input type="email" placeholder="you@example.com" required />
+              <input type="email" name="email" placeholder="you@example.com" required />
             </label>
             <label>
               Message
-              <textarea rows="5" placeholder="Your message" required />
+              <textarea name="message" rows="5" placeholder="Your message" required />
             </label>
-            <button type="submit" className="btn btn-primary">Send Message</button>
+            <FormStatus status={status} successText="Thank you for reaching out! We'll get back to you soon." />
+            <SubmitButton status={status}>Send Message</SubmitButton>
           </form>
 
           <div className="contact-info">

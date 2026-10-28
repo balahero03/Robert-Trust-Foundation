@@ -29,6 +29,29 @@
   color: var(--dark-navy);
 }
 .form-card button { align-self: flex-start; margin-top: 8px; }
+.form-card button:disabled { cursor: progress; opacity: 0.8; transform: none; }
+.form-card[aria-busy="true"] input,
+.form-card[aria-busy="true"] select,
+.form-card[aria-busy="true"] textarea { opacity: 0.6; pointer-events: none; }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-status {
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.form-status-success { background: #e6f4ea; color: #1e5631; border: 1px solid #b7dfc3; }
+.form-status-error { background: #fdecea; color: #8a1c1c; border: 1px solid #f3c2bd; }
 
 .contact-grid {
   display: grid;
