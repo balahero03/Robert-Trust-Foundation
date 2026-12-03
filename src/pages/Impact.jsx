@@ -2,10 +2,9 @@ import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 
 const stats = [
-  { value: 500, suffix: '+', l: 'Lives Touched' },
-  { value: 20, suffix: '+', l: 'Community Programs' },
-  { value: 100, suffix: '+', l: 'Dedicated Volunteers' },
-  { value: 15, suffix: '+', l: 'Awards & Recognitions' },
+  { value: 10, suffix: '+', label: 'Students', sub: 'Education sponsorship' },
+  { value: 100, suffix: '+', label: 'Families', sub: 'Reached through love and support' },
+  { value: 1, suffix: '', label: 'Founder', sub: 'One woman-led initiative' },
 ]
 
 const highlights = [
@@ -37,7 +36,7 @@ function Impact() {
         <div className="container">
           <p className="section-label">The Difference We Make</p>
           <h1>Our Impact</h1>
-          <p>Numbers that reflect the difference we've made together.</p>
+          <p>More than numbers, these are lives and stories.</p>
           <span className="page-hero-accent" />
         </div>
       </section>
@@ -45,9 +44,12 @@ function Impact() {
       <section className="stats-bar">
         <div className="container stats-grid">
           {stats.map((s) => (
-            <div key={s.l} className="stat">
-              <strong><CountUp value={s.value} suffix={s.suffix} /></strong>
-              <span>{s.l}</span>
+            <div key={s.label} className="stat">
+              <strong>
+                <CountUp value={s.value} suffix={s.suffix} format={s.format ?? true} />
+              </strong>
+              <span className="stat-label">{s.label}</span>
+              <span className="stat-sub">{s.sub}</span>
             </div>
           ))}
         </div>

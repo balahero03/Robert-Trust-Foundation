@@ -4,10 +4,33 @@
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(25, 54, 91, 0.08);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  padding: 32px;
+  padding: 36px 32px;
 }
 .stat { text-align: center; }
-.stat strong { display: block; font-size: 68px; font-weight: 300; line-height: 1; color: var(--dark-navy); margin-bottom: 10px; }
-.stat span { font-size: 14px; font-weight: 600; color: #3c5574; }
+.stat strong {
+  display: block;
+  font-size: clamp(44px, 4.8vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--dark-navy);
+  margin-bottom: 12px;
+}
+.stat-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dark-navy);
+  margin-bottom: 4px;
+}
+.stat-sub {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3c5574;
+}
+
+@media (max-width: 760px) {
+  .stats-grid { grid-template-columns: 1fr; padding: 28px 20px; gap: 28px; }
+}
