@@ -6,10 +6,64 @@ import bajjiShop from '../assets/initiatives/bajji-shop.png'
 import pettyShopTailoring from '../assets/initiatives/petty-shop-tailoring.png'
 import safeHomeShop from '../assets/initiatives/safe-home-shop.png'
 
-const process = [
-  { title: 'Identify', text: 'We meet families on the ground and listen to what they truly need.' },
-  { title: 'Support', text: 'We fund education, livelihoods, homes, and healthcare directly.' },
-  { title: 'Follow Up', text: 'We stay in touch long after, to see each story through.' },
+const keyAreas = [
+  {
+    icon: '📚',
+    accent: 'var(--butter-yellow)',
+    title: 'Education – Building brighter futures',
+    paragraphs: [
+      'We believe that every child deserves the opportunity to dream, learn and build a future without financial circumstances becoming a barrier.',
+      'Through our education sponsorship initiatives, we support students with their fees, educational needs and strive to provide consistent assistance throughout their academic journey.',
+      'Currently, we sponsor the education of more than 10 students.',
+    ],
+  },
+  {
+    icon: '🤝',
+    accent: 'var(--pastel-blue)',
+    title: 'Family and individual support',
+    paragraphs: [
+      'Sometimes, a little financial assistance at the right time can make an enormous difference to a family.',
+      'We extend financial and essential support to families going through difficult circumstances. Our aim is to understand individual needs and offer help while preserving their dignity.',
+      'So far, we have reached more than 100 families through our initiatives.',
+    ],
+  },
+  {
+    icon: '🌸',
+    accent: 'var(--golden-brown)',
+    title: "Women and girls' welfare",
+    paragraphs: [
+      'We believe every woman and girl deserves access to basic necessities, opportunities and an environment where she feels respected.',
+      "Our efforts include providing essential hygiene products, supporting girls' education and encouraging young women to pursue their aspirations.",
+    ],
+  },
+  {
+    icon: '🧵',
+    accent: 'var(--pastel-blue)',
+    title: 'Supporting small livelihoods',
+    paragraphs: [
+      'We believe in supporting people who work hard every day to make a living.',
+      'From encouraging local vendors to extending support to small businesses, we want to help people continue their livelihoods and recognise the dignity of every profession.',
+    ],
+  },
+  {
+    icon: '💛',
+    accent: 'var(--butter-yellow)',
+    title: 'Care, companionship and human connection',
+    paragraphs: [
+      'We believe that not everything has to be given in the form of money or material assistance.',
+      'Sometimes, what people need most is time, a conversation, a hug or someone who genuinely listens.',
+      'Through visits to elderly homes and interactions with individuals from different walks of life, we hope to create meaningful connections and make people feel remembered.',
+    ],
+  },
+  {
+    icon: '🏅',
+    accent: 'var(--golden-brown)',
+    title: 'Sports and young talent',
+    paragraphs: [
+      'We believe that every dream deserves a chance.',
+      'We extend support to young athletes who need assistance with sports essentials and equipment, encouraging them to continue pursuing their passion despite financial challenges.',
+    ],
+  },
 ]
 
 const stories = [
@@ -42,11 +96,15 @@ const stories = [
 function Initiatives() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero initiatives-hero">
         <div className="container">
-          <p className="section-label">Initiatives We've Taken</p>
-          <h1>Stories from the Ground</h1>
-          <p>Explore the programmes we run to support children and communities.</p>
+          <p className="section-label">Our initiatives</p>
+          <h1>Small actions. Meaningful differences.</h1>
+          <p>
+            Our initiatives are rooted in understanding what people genuinely need rather than simply
+            deciding what we want to give.
+          </p>
+          <p>We believe in offering support that is thoughtful, respectful and meaningful.</p>
           <span className="page-hero-accent" />
         </div>
       </section>
@@ -54,16 +112,22 @@ function Initiatives() {
       <section className="section">
         <div className="container">
           <div className="section-head">
-            <p className="section-label">How We Work</p>
-            <h2 className="section-title">From Need to Impact</h2>
+            <p className="section-label">What We Do</p>
+            <h2 className="section-title">Our key areas of work</h2>
           </div>
-          <div className="steps">
-            {process.map((s, i) => (
-              <div key={s.title} className="step">
-                <div className="step-num">{i + 1}</div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
+          <div className="areas-grid">
+            {keyAreas.map((area) => (
+              <article
+                key={area.title}
+                className="card card-hover pillar-card area-card"
+                style={{ '--accent': area.accent }}
+              >
+                <div className="card-icon" aria-hidden="true">{area.icon}</div>
+                <h3>{area.title}</h3>
+                {area.paragraphs.map((text, i) => (
+                  <p key={i}>{text}</p>
+                ))}
+              </article>
             ))}
           </div>
         </div>
