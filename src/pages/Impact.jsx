@@ -104,7 +104,7 @@ function Impact() {
             </div>
             <div className="cta-actions">
               <a href="#donate" className="btn btn-primary">Donate</a>
-              <Link to="/recognition" className="btn btn-outline">See Recognition</Link>
+              <Link to="/volunteer" className="btn btn-outline">Volunteer</Link>
             </div>
           </div>
         </div>
