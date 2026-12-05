@@ -39,13 +39,16 @@ function Contact() {
             <div className="card">
               <div className="card-icon">📍</div>
               <h3>Address</h3>
-              <p>123 Hope Street, Chennai, Tamil Nadu, India</p>
+              <p>A Block, Plot No. 206,</p>
+              <p>Ideal Home Colony,</p>
+              <p>Koodamakkam Village,</p>
+              <p>Poonamallee, Chennai - 600 124</p>
             </div>
             <div className="card">
               <div className="card-icon">✉️</div>
               <h3>Email & Phone</h3>
-              <p>hello@robertstrust.org</p>
-              <p>+91 00000 00000</p>
+              <p>therobertscharitabletrust@gmail.com</p>
+              <p>+91 73588 00294</p>
             </div>
             <div className="map-placeholder">Map Placeholder</div>
           </div>

@@ -22,11 +22,11 @@ function Home() {
         <div className="container hero-content">
           <p className="section-label hero-label">The Roberts Charitable Trust</p>
           <h1 className="hero-title">
-            <span className="hero-title-part part-1">A little kindness.</span>{' '}
-            <span className="hero-title-part part-2">A brighter future.</span>
+            <span className="hero-title-part part-1">A little more love.</span>{' '}
+            <span className="hero-title-part part-2">A little less loneliness.</span>
           </h1>
           <p className="hero-text">
-            Together, we can create meaningful change in the lives of children and communities.
+            Making the world a little kinder, one person at a time.We believe that kindness is not measured by how much we give, but by how much love, dignity and respect we bring into someone's life.
           </p>
           <div className="hero-actions">
             <a href="#donate" className="btn btn-primary">Donate</a>
@@ -37,15 +37,13 @@ function Home() {
 
       <section className="section">
         <div className="container">
-          <p className="section-label">Our Mission</p>
+          <p className="section-label">Our Vision</p>
           <h2 className="section-title">Expanding the love boundaries</h2>
           <p className="section-text">
-            The Roberts Charitable Trust is committed to supporting children and communities
-            through education, care, and meaningful opportunities. We believe every child deserves
-            a safe, supportive, and nurturing environment to grow and thrive.
+            To create a kinder and more compassionate society where every individual feels valued, supported and included, irrespective of their circumstances.
           </p>
-          <Link to="/about" className="btn btn-primary" style={{ marginTop: 24 }}>Know More About Us</Link>
-        </div>
+          <Link to="/about" className="btn btn-primary" style={{ marginTop: 24 }}>Know More About Us</Link>          
+        </div> 
       </section>
 
       <section className="section get-involved">

@@ -37,9 +37,13 @@ function Footer() {
         </div>
         <div>
           <h4>Contact</h4>
-          <p>123 Hope Street, Chennai, India</p>
-          <p>hello@robertstrust.org</p>
-          <p>+91 00000 00000</p>
+          <p>Email : therobertscharitabletrust@gmail.com</p>
+          <p>Phone : +91 73588 00294</p>
+          <p>Address :</p>
+          <p>A Block, Plot No. 206,</p>
+          <p>Ideal Home Colony,</p>
+          <p>Koodamakkam Village,</p>
+          <p>Poonamallee, Chennai - 600 124</p>
         </div>
       </div>
       <p className="footer-bottom">© {new Date().getFullYear()} The Roberts Charitable Trust. All rights reserved.</p>
