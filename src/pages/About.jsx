@@ -15,12 +15,6 @@ const milestones = [
   { year: '2023', title: 'Growing volunteer network', text: 'Crossed 100 active volunteers working across education, health, and outreach.' },
 ]
 
-const team = [
-  { initials: 'RR', name: 'Founder Name', role: 'Founder & Managing Trustee' },
-  { initials: 'TN', name: 'Trustee Name', role: 'Trustee, Programmes' },
-  { initials: 'TN', name: 'Trustee Name', role: 'Trustee, Finance' },
-  { initials: 'CN', name: 'Coordinator Name', role: 'Volunteer Coordinator' },
-]
 
 function About() {
   return (
@@ -39,19 +33,28 @@ function About() {
           <div>
             <p className="section-label">Meet Our Founder</p>
             <h2 className="section-title">Every change begins with one brave heart.</h2>
-            <p className="section-text">
-              Hi, I'm <strong>Shalini Robert</strong>, a passionate social worker with a motive
-              of <strong>BEING THE CHANGE</strong>. With four years of experience in the field, I've had
-              the privilege of working with diverse populations, from children to adults, and addressing a
-              wide range of social issues. At the age of 19, I lost my father and decided to BE THE CHANGE
-              and prove that life does not end when we face a loss.
+            
+            <p className="section-text" style={{ marginTop: 14 }}>
+              I have come to understand that sometimes, the hardest part of going through a difficult time isn't just what we experience, but how the world chooses to respond to it.
             </p>
             <p className="section-text" style={{ marginTop: 14 }}>
-              My passion for social work stems from my desire to create positive change in individuals,
-              families, and communities. I believe that every person deserves to live a life of dignity,
-              respect, and purpose, and at the age of 23, I'm committed to helping them achieve that.
+              There are moments when people don't need sympathy, pity, or even words. They simply need someone to stand beside them, treat them with kindness, and remind them that they matter.
             </p>
-            <p className="founder-sign">— Shalini Robert, Founder</p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              I wanted to create something that goes beyond giving and receiving. A space where people are not defined by their circumstances, where support never comes at the cost of dignity, and where every individual is treated as a fellow human being.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              For me, this trust is not just about providing financial assistance or fulfilling needs. It is about showing up, sharing time, listening without judgement, offering a helping hand, and making people feel seen, valued, and loved.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              We may not be able to change every circumstance someone goes through, but we can change how they feel while going through it.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              And that is what I hope we continue to do, one person, one family, and one act of kindness at a time.
+            </p>
+            <strong>No sympathy. Just humanity.</strong>.  
+            <p className="founder-sign">— With Love,</p>
+            <p className="founder-sign">Shalini Robert, Founder</p>
           </div>
           <div className="founder-photos">
             <figure className="photo-polaroid">
@@ -88,13 +91,16 @@ function About() {
           <p className="section-label">Our Mission</p>
           <h2 className="section-title">Spreading Love, Being the Change</h2>
           <p className="section-text">
-            Our mission extends beyond merely uplifting lives through financial support; we strive to
-            create a lasting impact in the world by offering unconditional love and compassion. The
-            examples we've shared are just a glimpse of our commitment to society. Countless initiatives,
-            campaigns, and inspiring stories highlight our efforts. We remain dedicated to spreading love
-            and embodying the change we wish to see in the world, believing that every act of kindness
-            can contribute to a brighter future.
+            <ul>
+              <li>To support children in accessing quality education and opportunities.</li>
+              <li>To extend financial and essential assistance to families facing difficulties.</li>
+              <li>To encourage self-reliance by supporting individuals and small livelihoods.</li>
+              <li>To promote dignity, empathy and respect for every individual.</li>
+              <li>To create meaningful human connections through time, conversations and acts of kindness.</li>
+              <li>To inspire more people to make kindness a part of their everyday lives.</li>
+            </ul>
           </p>
+            
         </div>
       </section>
 
@@ -140,23 +146,7 @@ function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <p className="section-label">The People</p>
-            <h2 className="section-title">Meet Our Trustees</h2>
-          </div>
-          <div className="card-grid">
-            {team.map((t, i) => (
-              <div key={i} className="card team-card">
-                <div className="avatar">{t.initials}</div>
-                <h3>{t.name}</h3>
-                <p className="card-meta">{t.role}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
