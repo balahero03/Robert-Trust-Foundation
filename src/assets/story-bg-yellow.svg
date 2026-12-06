@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaea"/>
+      <stop offset="0.55" stop-color="#fff3c4"/>
+      <stop offset="1" stop-color="#ffe9a0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffd25e"/>
+    </linearGradient>
+    <g id="heart">
+      <path d="M0 14C-26-6-14-30 0-16 14-30 26-6 0 14Z"/>
+    </g>
+    <g id="sprig" fill="#f6b928">
+      <path d="M0 0C30-40 60-60 110-70" fill="none" stroke="#f6b928" stroke-width="3" stroke-linecap="round"/>
+      <path d="M22-26C6-48 14-66 38-64 40-44 34-32 22-26Z"/>
+      <path d="M50-48C38-72 50-86 74-82 74-62 64-52 50-48Z"/>
+      <path d="M82-62C78-84 92-94 112-88 108-70 98-62 82-62Z"/>
+    </g>
+  </defs>
+  <rect width="1600" height="600" fill="url(#sky)"/>
+  <rect width="1600" height="600" fill="url(#glow)"/>
+
+  <!-- sweeping golden arcs -->
+  <path d="M0 150C60 40 180 10 330 0" fill="none" stroke="#f6b928" stroke-width="4" stroke-linecap="round"/>
+  <path d="M1370 0C1520 30 1610 160 1585 300" fill="none" stroke="#f6b928" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- sprigs -->
+  <use href="#sprig" transform="translate(40 130) rotate(-20)"/>
+  <use href="#sprig" transform="translate(1150 500) scale(0.8) rotate(-8)"/>
+
+  <!-- hearts -->
+  <g fill="#fff6d6" opacity="0.95">
+    <use href="#heart" transform="translate(180 210) scale(1.1)"/>
+    <use href="#heart" transform="translate(80 270) scale(0.8)"/>
+    <use href="#heart" transform="translate(1505 230) scale(1)"/>
+    <use href="#heart" transform="translate(1510 280) scale(0.8)"/>
+  </g>
+  <g fill="#f6b928">
+    <use href="#heart" transform="translate(215 320) scale(2.6)"/>
+    <use href="#heart" transform="translate(1410 300) scale(1.8)"/>
+  </g>
+  <g stroke="#f6b928" stroke-width="3" stroke-linecap="round">
+    <path d="M200 240l-8-22M222 236l0-26M244 244l14-18"/>
+  </g>
+
+  <!-- soft rolling hills -->
+  <path d="M0 560C120 480 300 450 520 480S900 560 1180 540 1500 480 1600 500V600H0Z" fill="url(#hill1)" opacity="0.7"/>
+  <path d="M0 600C200 530 420 520 700 560S1200 600 1600 520V600Z" fill="#ffd25e" opacity="0.85"/>
+  <path d="M780 600C1000 560 1250 540 1600 480" fill="none" stroke="#f6b928" stroke-width="5" stroke-linecap="round"/>
+</svg>
