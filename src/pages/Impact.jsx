@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 import SmartImage from '../components/SmartImage.jsx'
-import eduHelp1 from '../assets/initiatives/Edu-help11.PNG'
-import eduHelp2 from '../assets/initiatives/Edu-help12.PNG'
+import eduHelp from '../assets/initiatives/Edu-help12.PNG'
 import talent from '../assets/initiatives/Talent.PNG'
 import celeb from '../assets/initiatives/Celeb.PNG'
 import bajjiShop from '../assets/initiatives/bajji-shop.png'
@@ -16,7 +15,7 @@ const stats = [
 
 const stories = [
   {
-    images: [eduHelp1, eduHelp2],
+    images: [eduHelp],
     title: 'Keeping a Little Girl in School',
     text: "When her family could no longer afford the cost of schooling, this bright young girl was at risk of dropping out. Our financial aid now covers her school fees, uniforms, books and other essentials, so she can keep going to class with confidence. Today she studies with a smile on her face and big dreams ahead — proof that a little support can keep a child's education, and future, on track.",
     tag: 'Education Sponsorship',
