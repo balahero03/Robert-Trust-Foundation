@@ -15,7 +15,8 @@ function Home() {
   return (
     <>
       <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline poster="/media/hero-poster.jpg">
+        <video className="hero-video" autoPlay muted loop playsInline preload="auto">
+          <source src="/media/hero-video.webm" type="video/webm" />
           <source src="/media/hero-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-overlay" aria-hidden="true" />

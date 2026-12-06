@@ -5,7 +5,7 @@
 }
 
 .page-hero {
-  background: var(--light-blue) url('../../dist/media/Caring Hearts, Brighter Futures.png') center / cover no-repeat;
+  background: var(--light-blue) url('/media/Caring%20Hearts,%20Brighter%20Futures.webp') center / cover no-repeat;
   min-height: clamp(280px, 26vw, 380px);
   display: flex;
   align-items: center;
