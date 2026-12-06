@@ -1,248 +1,282 @@
-/* Initiatives page hero & warm charity arch cards */
+/* Initiatives page hero & "Thread of Kindness" story layout */
 
 .initiatives-hero p { max-width: 660px; }
 .initiatives-hero p + p { margin-top: 10px; }
 
-.care-carousel {
-  margin-top: 28px;
-}
-
-.care-track {
-  display: flex;
-  align-items: stretch;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 4px;
-  padding: 14px 4px 28px;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-.care-track::-webkit-scrollbar {
-  display: none;
-}
-
-.care-card {
-  flex: 0 0 calc((100% - 48px) / 3);
-  scroll-snap-align: start;
+.kind-thread {
+  --thread-x: 50%;
   position: relative;
+  list-style: none;
+  margin: 48px auto 0;
+  max-width: 1040px;
   display: flex;
   flex-direction: column;
-  background: var(--white);
-  border-radius: 32px 32px 24px 24px;
-  border: 1px solid rgba(25, 54, 91, 0.08);
-  box-shadow: 0 12px 32px rgba(25, 54, 91, 0.07);
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  gap: 72px;
 }
 
-.care-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 44px rgba(25, 54, 91, 0.12);
-  border-color: rgba(255, 216, 77, 0.9);
+/* Wavy dashed golden thread weaving between chapters (path drawn in JS) */
+.kind-curve {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.kind-curve path {
+  fill: none;
+  stroke: rgba(177, 122, 25, 0.5);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  animation: kind-flow 1.6s linear infinite;
+}
+@keyframes kind-flow {
+  to { stroke-dashoffset: -24; }
 }
 
-/* Soft curved pastel canopy at the top of each card */
-.care-card-canopy {
+.kind-chapter {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 96px;
   align-items: center;
-  justify-content: center;
-  padding: 28px 24px 22px;
-  background: linear-gradient(180deg, var(--light-blue) 0%, var(--pastel-blue) 100%);
-  border-radius: 0 0 50% 50% / 0 0 24px 24px;
 }
 
-.care-card--warm .care-card-canopy {
-  background: linear-gradient(180deg, #fff9e3 0%, #ffefb5 100%);
-}
+/* Alternate sides for a gentle, flowing rhythm */
+.kind-chapter:nth-child(even) .kind-visual { order: 2; }
+.kind-chapter:nth-child(even) .kind-text { order: 1; text-align: right; }
+.kind-chapter:nth-child(even) .kind-title::after { margin-left: auto; }
 
-/* Warm glowing medallion holding dual-tone charity icon */
-.care-medallion {
-  position: relative;
-  width: 72px;
-  height: 72px;
+/* Heart "knot" tied onto the thread */
+.kind-knot {
+  position: absolute;
+  left: var(--thread-x);
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: var(--white);
-  box-shadow:
-    0 0 0 8px rgba(255, 255, 255, 0.65),
-    0 8px 20px rgba(25, 54, 91, 0.1);
+  border: 2px solid var(--butter-yellow);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--dark-navy);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  z-index: 1;
+  box-shadow: 0 0 0 6px var(--white);
+  transition: transform 0.3s ease, background-color 0.3s ease;
 }
-
-.care-card:hover .care-medallion {
-  transform: scale(1.06);
-  box-shadow:
-    0 0 0 10px rgba(255, 216, 77, 0.45),
-    0 10px 24px rgba(25, 54, 91, 0.14);
-}
-
-.care-medallion svg {
-  width: 34px;
-  height: 34px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.care-medallion svg .icon-warm {
-  fill: var(--butter-yellow);
-  stroke: none;
-}
-
-/* Card content */
-.care-card-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 24px 26px 28px;
-}
-
-.care-card-title {
-  font-size: 20px;
-  line-height: 1.35;
-  color: var(--dark-navy);
-  margin-bottom: 14px;
-}
-
-/* Gentle hand-drawn smile accent under title */
-.care-divider {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.care-divider-line {
-  width: 38px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--butter-yellow);
-}
-.care-divider svg {
-  width: 14px;
-  height: 14px;
+.kind-knot svg {
+  width: 18px;
+  height: 18px;
   fill: var(--butter-yellow);
   stroke: var(--golden-brown);
   stroke-width: 1.4;
 }
+.kind-chapter:hover .kind-knot {
+  transform: translate(-50%, -50%) scale(1.15);
+  background: #fff6d6;
+}
 
-.care-card-copy {
+/* Visual side: organic blob, chapter number, stat badge */
+.kind-visual {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  min-height: 260px;
 }
 
-.care-card-copy p {
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: #3c5574;
-}
-
-/* Subtle watermark heart in bottom-right corner */
-.care-card-heart {
+.kind-number {
   position: absolute;
-  right: 16px;
-  bottom: 14px;
-  width: 44px;
-  height: 44px;
-  fill: var(--pastel-blue);
-  opacity: 0.45;
-  pointer-events: none;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  top: -8px;
+  left: 8%;
+  font-size: 104px;
+  line-height: 1;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(25, 54, 91, 0.12);
+  letter-spacing: -2px;
+  user-select: none;
 }
+.kind-chapter:nth-child(even) .kind-number { left: auto; right: 8%; }
 
-.care-card--warm .care-card-heart {
-  fill: #ffebb0;
-  opacity: 0.65;
-}
-
-.care-card:hover .care-card-heart {
-  transform: scale(1.1);
-  opacity: 0.85;
-}
-
-/* Carousel controls */
-.care-controls {
+.kind-blob {
+  position: relative;
+  width: 220px;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  margin-top: 4px;
+  background: linear-gradient(145deg, var(--light-blue) 0%, var(--pastel-blue) 100%);
+  border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+  animation: kind-morph 12s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+.kind-chapter--warm .kind-blob {
+  background: linear-gradient(145deg, #fffaea 0%, #ffecaa 100%);
+}
+.kind-chapter:nth-child(3n + 2) .kind-blob { animation-delay: -4s; }
+.kind-chapter:nth-child(3n) .kind-blob { animation-delay: -8s; }
+
+/* Soft outline ring echoing the blob shape */
+.kind-blob::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border: 1.5px dashed rgba(25, 54, 91, 0.14);
+  border-radius: inherit;
 }
 
-.care-arrow {
-  width: 44px;
-  height: 44px;
+.kind-chapter:hover .kind-blob { transform: rotate(-4deg) scale(1.03); }
+
+.kind-icon {
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
-  border: 2px solid var(--pastel-blue);
   background: var(--white);
-  color: var(--dark-navy);
+  box-shadow:
+    0 0 0 10px rgba(255, 255, 255, 0.55),
+    0 14px 30px rgba(25, 54, 91, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  color: var(--dark-navy);
+  transition: transform 0.4s ease;
 }
-.care-arrow:hover {
-  background: var(--butter-yellow);
-  border-color: var(--butter-yellow);
-  transform: translateY(-2px);
-}
-.care-arrow svg {
-  width: 20px;
-  height: 20px;
+.kind-chapter:hover .kind-icon { transform: rotate(4deg); }
+
+.kind-icon svg {
+  width: 50px;
+  height: 50px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.3;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.kind-icon svg .icon-warm {
+  fill: var(--butter-yellow);
+  stroke: none;
+}
 
-.care-dots {
+.kind-stat {
+  position: absolute;
+  bottom: 6px;
+  right: 10%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  padding: 12px 18px;
+  background: var(--dark-navy);
+  color: var(--white);
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 12px 26px rgba(25, 54, 91, 0.22);
+  transform: rotate(-3deg);
 }
-.care-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  background: var(--pastel-blue);
-  cursor: pointer;
-  transition: width 0.2s ease, background-color 0.2s ease;
+.kind-chapter:nth-child(even) .kind-stat { right: auto; left: 10%; border-radius: 18px 18px 4px 18px; transform: rotate(3deg); }
+.kind-stat strong {
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--butter-yellow);
 }
-.care-dot.is-active {
-  width: 28px;
-  background: var(--butter-yellow);
+.kind-stat span {
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
 }
 
-@media (max-width: 980px) {
-  .care-card { flex: 0 0 calc((100% - 24px) / 2); }
+/* Text side: open, editorial, no box */
+.kind-title {
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--dark-navy);
+  margin-bottom: 18px;
 }
-@media (max-width: 640px) {
-  .care-card { flex: 0 0 100%; }
+.kind-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 5px;
+  margin-top: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--butter-yellow), #ffe999);
 }
+
+.kind-lead {
+  position: relative;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--dark-navy);
+  margin-bottom: 14px;
+  padding: 14px 18px;
+  background: var(--pale-blue-white);
+  border-left: 4px solid var(--butter-yellow);
+  border-radius: 4px 14px 14px 4px;
+}
+.kind-chapter:nth-child(even) .kind-lead {
+  border-left: none;
+  border-right: 4px solid var(--butter-yellow);
+  border-radius: 14px 4px 4px 14px;
+}
+
+.kind-copy {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #3c5574;
+}
+.kind-copy + .kind-copy { margin-top: 10px; }
+
+@keyframes kind-morph {
+  0%, 100% { border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%; }
+  33% { border-radius: 45% 55% 42% 58% / 56% 44% 56% 44%; }
+  66% { border-radius: 52% 48% 60% 40% / 42% 52% 48% 58%; }
+}
+
+/* Tablet & mobile: thread moves to the left edge */
+@media (max-width: 860px) {
+  .kind-thread { --thread-x: 20px; gap: 56px; }
+  .kind-chapter {
+    grid-template-columns: 1fr;
+    row-gap: 22px;
+    padding-left: 56px;
+  }
+  .kind-chapter:nth-child(even) .kind-visual { order: 0; }
+  .kind-chapter:nth-child(even) .kind-text { order: 0; text-align: left; }
+  .kind-chapter:nth-child(even) .kind-title::after { margin-left: 0; }
+  .kind-chapter:nth-child(even) .kind-lead {
+    border-right: none;
+    border-left: 4px solid var(--butter-yellow);
+    border-radius: 4px 14px 14px 4px;
+  }
+  .kind-knot { top: 110px; }
+  .kind-visual { justify-content: flex-start; min-height: 220px; }
+  .kind-number,
+  .kind-chapter:nth-child(even) .kind-number { left: auto; right: 0; font-size: 84px; }
+  .kind-blob { width: 190px; height: 190px; }
+  .kind-stat,
+  .kind-chapter:nth-child(even) .kind-stat { left: 150px; right: auto; }
+}
+
+@media (max-width: 480px) {
+  .kind-thread { --thread-x: 14px; }
+  .kind-chapter { padding-left: 42px; }
+  .kind-knot { width: 32px; height: 32px; }
+  .kind-blob { width: 160px; height: 160px; }
+  .kind-icon { width: 84px; height: 84px; }
+  .kind-icon svg { width: 40px; height: 40px; }
+  .kind-stat,
+  .kind-chapter:nth-child(even) .kind-stat { left: 120px; }
+  .kind-title { font-size: 22px; }
+  .kind-lead { font-size: 16px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .care-card,
-  .care-medallion,
-  .care-card-heart,
-  .care-arrow,
-  .care-dot {
-    transition: none;
-  }
-  .care-card:hover,
-  .care-card:hover .care-medallion,
-  .care-card:hover .care-card-heart,
-  .care-arrow:hover {
-    transform: none;
-  }
+  .kind-blob,
+  .kind-curve path { animation: none; }
+  .kind-blob,
+  .kind-icon,
+  .kind-knot { transition: none; }
+  .kind-chapter:hover .kind-blob,
+  .kind-chapter:hover .kind-icon { transform: none; }
+  .kind-chapter:hover .kind-knot { transform: translate(-50%, -50%); }
 }

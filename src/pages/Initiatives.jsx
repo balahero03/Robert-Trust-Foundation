@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const keyAreas = [
@@ -12,6 +12,7 @@ const keyAreas = [
       </svg>
     ),
     title: 'Education – Building brighter futures',
+    stat: { value: '10+', label: 'students sponsored' },
     paragraphs: [
       'We believe that every child deserves the opportunity to dream, learn and build a future without financial circumstances becoming a barrier.',
       'Through our education sponsorship initiatives, we support students with their fees, educational needs and strive to provide consistent assistance throughout their academic journey.',
@@ -29,6 +30,7 @@ const keyAreas = [
       </svg>
     ),
     title: 'Family and individual support',
+    stat: { value: '100+', label: 'families reached' },
     paragraphs: [
       'Sometimes, a little financial assistance at the right time can make an enormous difference to a family.',
       'We extend financial and essential support to families going through difficult circumstances. Our aim is to understand individual needs and offer help while preserving their dignity.',
@@ -105,58 +107,37 @@ const keyAreas = [
 ]
 
 function Initiatives() {
-  const trackRef = useRef(null)
-  const [stopCount, setStopCount] = useState(4)
-  const [activeStop, setActiveStop] = useState(0)
+  const threadRef = useRef(null)
+  const [curve, setCurve] = useState({ d: '', w: 0, h: 0 })
 
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
+  useLayoutEffect(() => {
+    const list = threadRef.current
+    if (!list) return
 
-    function measure() {
-      const firstCard = track.firstElementChild
-      if (!firstCard) return
-      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0')
-      const step = firstCard.getBoundingClientRect().width + gap
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth)
-      const stops = step > 0 ? Math.max(1, Math.round(maxScroll / step) + 1) : 1
-      setStopCount(stops)
-      setActiveStop(maxScroll <= 1 ? 0 : Math.min(stops - 1, Math.round(track.scrollLeft / step)))
+    function draw() {
+      const box = list.getBoundingClientRect()
+      const pts = [...list.querySelectorAll('.kind-knot')].map((k) => {
+        const r = k.getBoundingClientRect()
+        return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top }
+      })
+      if (pts.length < 2) return
+      const amp = box.width > 860 ? 60 : 16
+      let d = `M ${pts[0].x} ${pts[0].y}`
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i]
+        const b = pts[i + 1]
+        const dy = b.y - a.y
+        const side = i % 2 === 0 ? 1 : -1
+        d += ` C ${a.x + side * amp} ${a.y + dy / 3}, ${b.x + side * amp} ${b.y - dy / 3}, ${b.x} ${b.y}`
+      }
+      setCurve({ d, w: box.width, h: box.height })
     }
 
-    measure()
-    track.addEventListener('scroll', measure, { passive: true })
-    window.addEventListener('resize', measure)
-    return () => {
-      track.removeEventListener('scroll', measure)
-      window.removeEventListener('resize', measure)
-    }
+    draw()
+    const ro = new ResizeObserver(draw)
+    ro.observe(list)
+    return () => ro.disconnect()
   }, [])
-
-  function goToStop(index) {
-    const track = trackRef.current
-    if (!track) return
-    const firstCard = track.firstElementChild
-    if (!firstCard) return
-    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0')
-    const step = firstCard.getBoundingClientRect().width + gap
-    const wrapped = ((index % stopCount) + stopCount) % stopCount
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    track.scrollTo({
-      left: wrapped * step,
-      behavior: reduceMotion ? 'auto' : 'smooth',
-    })
-  }
-
-  function handleKeyDown(e) {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault()
-      goToStop(activeStop + 1)
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault()
-      goToStop(activeStop - 1)
-    }
-  }
 
   return (
     <>
@@ -179,77 +160,52 @@ function Initiatives() {
             <p className="section-label">What We Do</p>
             <h2 className="section-title">Our key areas of work</h2>
           </div>
-          <div
-            className="care-carousel"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Our key areas of work"
-            onKeyDown={handleKeyDown}
-          >
-            <div className="care-track" ref={trackRef}>
-              {keyAreas.map((area) => (
-                <article key={area.title} className={`care-card care-card--${area.tone}`}>
-                  <div className="care-card-canopy">
-                    <div className="care-medallion">{area.icon}</div>
-                  </div>
-                  <div className="care-card-body">
-                    <h3 className="care-card-title">{area.title}</h3>
-                    <div className="care-divider" aria-hidden="true">
-                      <span className="care-divider-line" />
-                      <svg viewBox="0 0 24 24">
-                        <path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 20.5 12 20.5z" />
-                      </svg>
-                    </div>
-                    <div className="care-card-copy">
-                      {area.paragraphs.map((text, j) => (
-                        <p key={j}>{text}</p>
-                      ))}
-                    </div>
-                    <svg className="care-card-heart" viewBox="0 0 24 24" aria-hidden="true">
+          <ol className="kind-thread" ref={threadRef}>
+            {curve.d && (
+              <svg
+                className="kind-curve"
+                width={curve.w}
+                height={curve.h}
+                viewBox={`0 0 ${curve.w} ${curve.h}`}
+                aria-hidden="true"
+              >
+                <path d={curve.d} />
+              </svg>
+            )}
+            {keyAreas.map((area, i) => {
+              const [lead, ...rest] = area.paragraphs
+              return (
+                <li key={area.title} className={`kind-chapter kind-chapter--${area.tone}`}>
+                  <span className="kind-knot" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
                       <path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 20.5 12 20.5z" />
                     </svg>
-                  </div>
-                </article>
-              ))}
-            </div>
+                  </span>
 
-            {stopCount > 1 && (
-              <div className="care-controls">
-                <button
-                  type="button"
-                  className="care-arrow"
-                  onClick={() => goToStop(activeStop - 1)}
-                  aria-label="Previous area of work"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M15 18l-6-6 6-6" />
-                  </svg>
-                </button>
-                <div className="care-dots">
-                  {Array.from({ length: stopCount }, (_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className={`care-dot ${i === activeStop ? 'is-active' : ''}`}
-                      onClick={() => goToStop(i)}
-                      aria-label={`View slide ${i + 1} of ${stopCount}`}
-                      aria-current={i === activeStop ? 'true' : undefined}
-                    />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  className="care-arrow"
-                  onClick={() => goToStop(activeStop + 1)}
-                  aria-label="Next area of work"
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 18l6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-            )}
-          </div>
+                  <div className="kind-visual" aria-hidden="true">
+                    <span className="kind-number">{String(i + 1).padStart(2, '0')}</span>
+                    <div className="kind-blob">
+                      <div className="kind-icon">{area.icon}</div>
+                    </div>
+                    {area.stat && (
+                      <div className="kind-stat">
+                        <strong>{area.stat.value}</strong>
+                        <span>{area.stat.label}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="kind-text">
+                    <h3 className="kind-title">{area.title}</h3>
+                    <p className="kind-lead">{lead}</p>
+                    {rest.map((text, j) => (
+                      <p key={j} className="kind-copy">{text}</p>
+                    ))}
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </section>
 
