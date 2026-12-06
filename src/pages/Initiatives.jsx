@@ -1,15 +1,16 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import SmartImage from '../components/SmartImage.jsx'
-import storyImage1 from '../assets/initiatives/education-story-1.png'
-import storyImage2 from '../assets/initiatives/education-story-2.png'
-import bajjiShop from '../assets/initiatives/bajji-shop.png'
-import pettyShopTailoring from '../assets/initiatives/petty-shop-tailoring.png'
-import safeHomeShop from '../assets/initiatives/safe-home-shop.png'
 
 const keyAreas = [
   {
-    icon: '📚',
-    accent: 'var(--butter-yellow)',
+    tone: 'sky',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle className="icon-warm" cx="12" cy="5.5" r="2.2" />
+        <path d="M2 7A2.5 2.5 0 0 1 4.5 4.5H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 15z" />
+        <path d="M22 7a2.5 2.5 0 0 0-2.5-2.5H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 15z" />
+      </svg>
+    ),
     title: 'Education – Building brighter futures',
     paragraphs: [
       'We believe that every child deserves the opportunity to dream, learn and build a future without financial circumstances becoming a barrier.',
@@ -18,8 +19,15 @@ const keyAreas = [
     ],
   },
   {
-    icon: '🤝',
-    accent: 'var(--pastel-blue)',
+    tone: 'warm',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="icon-warm" d="M12 17s-3.5-2.2-3.5-4.4a2 2 0 0 1 3.5-1.2 2 2 0 0 1 3.5 1.2C15.5 14.8 12 17 12 17z" />
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5" />
+        <path d="M12 16.8s-3.2-2-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.1-3.2 4.1-3.2 4.1z" />
+      </svg>
+    ),
     title: 'Family and individual support',
     paragraphs: [
       'Sometimes, a little financial assistance at the right time can make an enormous difference to a family.',
@@ -28,8 +36,15 @@ const keyAreas = [
     ],
   },
   {
-    icon: '🌸',
-    accent: 'var(--golden-brown)',
+    tone: 'sky',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="icon-warm" d="M12 15.5c2.2-3 2.5-6.5 0-10-2.5 3.5-2.2 7 0 10z" />
+        <path d="M12 19c3.5-2 5.5-5 5.5-8.5C15 11.2 13.4 13 12 15.5 10.6 13 9 11.2 6.5 10.5 6.5 14 8.5 17 12 19z" />
+        <path d="M12 15.5c2.2-3 2.5-6.5 0-10-2.5 3.5-2.2 7 0 10z" />
+        <path d="M4.5 13.5c.8 3.2 3.5 5.2 7.5 5.5 4-.3 6.7-2.3 7.5-5.5" />
+      </svg>
+    ),
     title: "Women and girls' welfare",
     paragraphs: [
       'We believe every woman and girl deserves access to basic necessities, opportunities and an environment where she feels respected.',
@@ -37,8 +52,16 @@ const keyAreas = [
     ],
   },
   {
-    icon: '🧵',
-    accent: 'var(--pastel-blue)',
+    tone: 'warm',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="icon-warm" d="M3.5 9.5 5 4.5h14l1.5 5z" />
+        <path d="M3.5 9.5 5 4.5h14l1.5 5" />
+        <path d="M3.5 9.5a2.1 2.1 0 0 0 4.2 0 2.1 2.1 0 0 0 4.3 0 2.1 2.1 0 0 0 4.3 0 2.1 2.1 0 0 0 4.2 0" />
+        <path d="M5 11.5V20h14v-8.5" />
+        <path d="M9.5 20v-5h5v5" />
+      </svg>
+    ),
     title: 'Supporting small livelihoods',
     paragraphs: [
       'We believe in supporting people who work hard every day to make a living.',
@@ -46,8 +69,14 @@ const keyAreas = [
     ],
   },
   {
-    icon: '💛',
-    accent: 'var(--butter-yellow)',
+    tone: 'sky',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="icon-warm" d="M12 20.2s-7.2-4.5-9-8.8C1.6 8 3.8 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.5 4.3 6.9-1.8 4.3-9 8.8-9 8.8z" />
+        <path d="M12 20.2s-7.2-4.5-9-8.8C1.6 8 3.8 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.5 4.3 6.9-1.8 4.3-9 8.8-9 8.8z" />
+        <path d="M8.5 11.5c1 1.4 2.2 2.1 3.5 2.1s2.5-.7 3.5-2.1" />
+      </svg>
+    ),
     title: 'Care, companionship and human connection',
     paragraphs: [
       'We believe that not everything has to be given in the form of money or material assistance.',
@@ -56,8 +85,17 @@ const keyAreas = [
     ],
   },
   {
-    icon: '🏅',
-    accent: 'var(--golden-brown)',
+    tone: 'warm',
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path className="icon-warm" d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0V4z" />
+        <path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0V4z" />
+        <path d="M7.5 6H4.5a2 2 0 0 0-2 2v.5a3 3 0 0 0 3 3h2" />
+        <path d="M16.5 6h3a2 2 0 0 1 2 2v.5a3 3 0 0 1-3 3h-2" />
+        <path d="M12 14v5" />
+        <path d="M8 20h8" />
+      </svg>
+    ),
     title: 'Sports and young talent',
     paragraphs: [
       'We believe that every dream deserves a chance.',
@@ -66,34 +104,60 @@ const keyAreas = [
   },
 ]
 
-const stories = [
-  {
-    images: [storyImage1, storyImage2],
-    title: "A Village Boy's Dream of Becoming a Lawyer",
-    text: "Education sits at the heart of everything we do. In one of the villages we support, a young boy lives with his family in a modest thatched-roof home. Despite facing discrimination along the way, he holds firmly to his dream of becoming a lawyer. Through our scholarship programme, we are proud to stand beside him on that journey — because every child deserves the chance to turn their dream into reality.",
-    tag: 'Education Sponsorship',
-  },
-  {
-    images: [bajjiShop],
-    title: 'A Fresh Start Through a Bajji Shop',
-    text: 'We helped a physically challenged woman, who had been abandoned by her family, set up her own bajji stall. Through her hard work, she now earns around ₹700 a day — about ₹20,000 a month — and stands on her own feet.',
-    tag: 'Livelihood Support',
-  },
-  {
-    images: [pettyShopTailoring],
-    title: 'A Petty Shop and a Tailoring Machine for Independence',
-    text: "We set up a petty shop for a physically challenged man, which has become his family's only source of income — he now earns up to ₹30,000 a month. We also provided a tailoring machine to another physically challenged individual, helping him build a livelihood of his own.",
-    tag: 'Livelihood Support',
-  },
-  {
-    images: [safeHomeShop],
-    title: 'A Safe Home and a New Beginning',
-    text: 'We helped build a safe new house for a differently-abled child whose fragile bones mean she must be lifted with care, replacing the unsafe thatched-roof home her family once lived in. We also set up a multipurpose shop to help a cancer patient manage her medical expenses.',
-    tag: 'Community Support',
-  },
-]
-
 function Initiatives() {
+  const trackRef = useRef(null)
+  const [stopCount, setStopCount] = useState(4)
+  const [activeStop, setActiveStop] = useState(0)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    function measure() {
+      const firstCard = track.firstElementChild
+      if (!firstCard) return
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0')
+      const step = firstCard.getBoundingClientRect().width + gap
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth)
+      const stops = step > 0 ? Math.max(1, Math.round(maxScroll / step) + 1) : 1
+      setStopCount(stops)
+      setActiveStop(maxScroll <= 1 ? 0 : Math.min(stops - 1, Math.round(track.scrollLeft / step)))
+    }
+
+    measure()
+    track.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('resize', measure)
+    return () => {
+      track.removeEventListener('scroll', measure)
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+
+  function goToStop(index) {
+    const track = trackRef.current
+    if (!track) return
+    const firstCard = track.firstElementChild
+    if (!firstCard) return
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0')
+    const step = firstCard.getBoundingClientRect().width + gap
+    const wrapped = ((index % stopCount) + stopCount) % stopCount
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    track.scrollTo({
+      left: wrapped * step,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    })
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      goToStop(activeStop + 1)
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      goToStop(activeStop - 1)
+    }
+  }
+
   return (
     <>
       <section className="page-hero initiatives-hero">
@@ -115,46 +179,76 @@ function Initiatives() {
             <p className="section-label">What We Do</p>
             <h2 className="section-title">Our key areas of work</h2>
           </div>
-          <div className="areas-grid">
-            {keyAreas.map((area) => (
-              <article
-                key={area.title}
-                className="card card-hover pillar-card area-card"
-                style={{ '--accent': area.accent }}
-              >
-                <div className="card-icon" aria-hidden="true">{area.icon}</div>
-                <h3>{area.title}</h3>
-                {area.paragraphs.map((text, i) => (
-                  <p key={i}>{text}</p>
-                ))}
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+          <div
+            className="care-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Our key areas of work"
+            onKeyDown={handleKeyDown}
+          >
+            <div className="care-track" ref={trackRef}>
+              {keyAreas.map((area) => (
+                <article key={area.title} className={`care-card care-card--${area.tone}`}>
+                  <div className="care-card-canopy">
+                    <div className="care-medallion">{area.icon}</div>
+                  </div>
+                  <div className="care-card-body">
+                    <h3 className="care-card-title">{area.title}</h3>
+                    <div className="care-divider" aria-hidden="true">
+                      <span className="care-divider-line" />
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 20.5 12 20.5z" />
+                      </svg>
+                    </div>
+                    <div className="care-card-copy">
+                      {area.paragraphs.map((text, j) => (
+                        <p key={j}>{text}</p>
+                      ))}
+                    </div>
+                    <svg className="care-card-heart" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 20.5s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 20.5 12 20.5z" />
+                    </svg>
+                  </div>
+                </article>
+              ))}
+            </div>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-head">
-            <p className="section-label">On the Ground</p>
-            <h2 className="section-title">Real Stories, Real Impact</h2>
-          </div>
-
-          <div className="story-grid">
-            {stories.map((s) => (
-              <div key={s.title} className="card card-white card-hover story-card">
-                <div className="story-images">
-                  {s.images.map((img, i) => (
-                    <SmartImage key={i} src={img} alt={s.title} />
+            {stopCount > 1 && (
+              <div className="care-controls">
+                <button
+                  type="button"
+                  className="care-arrow"
+                  onClick={() => goToStop(activeStop - 1)}
+                  aria-label="Previous area of work"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <div className="care-dots">
+                  {Array.from({ length: stopCount }, (_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      className={`care-dot ${i === activeStop ? 'is-active' : ''}`}
+                      onClick={() => goToStop(i)}
+                      aria-label={`View slide ${i + 1} of ${stopCount}`}
+                      aria-current={i === activeStop ? 'true' : undefined}
+                    />
                   ))}
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <div className="tag-row">
-                  <span className="tag">{s.tag}</span>
-                </div>
+                <button
+                  type="button"
+                  className="care-arrow"
+                  onClick={() => goToStop(activeStop + 1)}
+                  aria-label="Next area of work"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>

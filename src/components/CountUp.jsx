@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-function CountUp({ value, suffix = '', duration = 1500 }) {
+function CountUp({ value, suffix = '', duration = 1500, format = true }) {
   const ref = useRef(null)
   const started = useRef(false)
   const [display, setDisplay] = useState(0)
@@ -34,7 +34,7 @@ function CountUp({ value, suffix = '', duration = 1500 }) {
 
   return (
     <span ref={ref}>
-      {display.toLocaleString()}
+      {format ? display.toLocaleString() : display}
       {suffix}
     </span>
   )
