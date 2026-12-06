@@ -10,6 +10,7 @@ import Home from './pages/Home.jsx'
 import './pages/Home.css'
 import './pages/Pages.css'
 import './pages/About.css'
+import './pages/Initiatives.css'
 import './pages/Impact.css'
 import './pages/Forms.css'
 
