@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 import SmartImage from '../components/SmartImage.jsx'
-import storyImage1 from '../assets/initiatives/education-story-1.png'
-import storyImage2 from '../assets/initiatives/education-story-2.png'
+import eduHelp1 from '../assets/initiatives/Edu-help11.PNG'
+import eduHelp2 from '../assets/initiatives/Edu-help12.PNG'
+import talent from '../assets/initiatives/Talent.PNG'
+import celeb from '../assets/initiatives/Celeb.PNG'
 import bajjiShop from '../assets/initiatives/bajji-shop.png'
-import pettyShopTailoring from '../assets/initiatives/petty-shop-tailoring.png'
 import safeHomeShop from '../assets/initiatives/safe-home-shop.png'
 
 const stats = [
@@ -15,9 +16,9 @@ const stats = [
 
 const stories = [
   {
-    images: [storyImage1, storyImage2],
-    title: "A Village Boy's Dream of Becoming a Lawyer",
-    text: "Education sits at the heart of everything we do. In one of the villages we support, a young boy lives with his family in a modest thatched-roof home. Despite facing discrimination along the way, he holds firmly to his dream of becoming a lawyer. Through our scholarship programme, we are proud to stand beside him on that journey — because every child deserves the chance to turn their dream into reality.",
+    images: [eduHelp1, eduHelp2],
+    title: 'Keeping a Little Girl in School',
+    text: "When her family could no longer afford the cost of schooling, this bright young girl was at risk of dropping out. Our financial aid now covers her school fees, uniforms, books and other essentials, so she can keep going to class with confidence. Today she studies with a smile on her face and big dreams ahead — proof that a little support can keep a child's education, and future, on track.",
     tag: 'Education Sponsorship',
   },
   {
@@ -27,10 +28,16 @@ const stories = [
     tag: 'Livelihood Support',
   },
   {
-    images: [pettyShopTailoring],
-    title: 'A Petty Shop and a Tailoring Machine for Independence',
-    text: "We set up a petty shop for a physically challenged man, which has become his family's only source of income — he now earns up to ₹30,000 a month. We also provided a tailoring machine to another physically challenged individual, helping him build a livelihood of his own.",
-    tag: 'Livelihood Support',
+    images: [talent],
+    title: 'Discovering Talent, Not Limits',
+    text: "We chose not to see him through his challenges. Instead, we sat beside a young man with a physical disability and asked a different question: what are you passionate about? By helping him discover his talents and nurture his dreams, we are supporting him to grow into who he truly wants to be — because every person deserves to be seen for their potential, not their limitations.",
+    tag: 'Empowerment',
+  },
+  {
+    images: [celeb],
+    title: 'Sharing Festivals, Sharing Joy',
+    text: "For many people, festivals like Diwali can feel like just another lonely day. We make sure no one celebrates alone — we sit with them, share sweets and laugh together. It doesn't take a fortune to bring happiness; it only takes a little humanity and the willingness to show up.",
+    tag: 'Community Support',
   },
   {
     images: [safeHomeShop],
@@ -81,10 +88,12 @@ function Impact() {
                     <SmartImage key={i} src={img} alt={s.title} />
                   ))}
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <div className="tag-row">
-                  <span className="tag">{s.tag}</span>
+                <div className="story-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <div className="tag-row">
+                    <span className="tag">{s.tag}</span>
+                  </div>
                 </div>
               </div>
             ))}
