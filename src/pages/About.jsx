@@ -8,14 +8,6 @@ const values = [
   { icon: '🌍', title: 'Inclusion', text: 'We serve every child, regardless of background, faith, or circumstance.' },
 ]
 
-const milestones = [
-  { year: '2010', title: 'The Trust is founded', text: 'Started with a small group of families supporting children in our neighbourhood.' },
-  { year: '2014', title: 'First education programme', text: 'Launched scholarships and school-supply drives for underprivileged students.' },
-  { year: '2018', title: 'Health camps begin', text: 'Partnered with local doctors to run free health checkups across communities.' },
-  { year: '2023', title: 'Growing volunteer network', text: 'Crossed 100 active volunteers working across education, health, and outreach.' },
-]
-
-
 function About() {
   return (
     <>
@@ -127,26 +119,6 @@ function About() {
           </div>
         </div>
       </section>
-
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-head">
-            <p className="section-label">Our Journey</p>
-            <h2 className="section-title">Milestones Along the Way</h2>
-          </div>
-          <div className="timeline">
-            {milestones.map((m) => (
-              <div key={m.year} className="timeline-item">
-                <p className="timeline-year">{m.year}</p>
-                <h3>{m.title}</h3>
-                <p>{m.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">

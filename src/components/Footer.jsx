@@ -3,7 +3,7 @@ import logo from '../assets/robert_trust_logo.jpeg'
 import './Footer.css'
 
 // Placeholder: replace with the Trust's Instagram profile URL
-const INSTAGRAM_URL = '#'
+const INSTAGRAM_URL = 'https://www.instagram.com/shalini_robert_/?hl=en'
 
 function Footer() {
   return (
