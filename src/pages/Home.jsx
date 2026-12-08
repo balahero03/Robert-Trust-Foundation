@@ -12,6 +12,27 @@ const highlights = [
   { icon: spreadIcon, title: 'Spread the Word' },
 ]
 
+const noteFlowers = [
+  // corner flowers and leafy sprigs for the video loader
+  { pos: { top: '6%', left: '5%' }, size: 70, petal: 'var(--butter-yellow)', centre: 'var(--golden-brown)', delay: 0.1 },
+  { pos: { top: '18%', left: '13%' }, size: 42, petal: 'var(--pastel-blue)', centre: 'var(--butter-yellow)', delay: 0.3 },
+  { pos: { top: '3%', left: '17%' }, size: 30, petal: 'var(--white)', centre: 'var(--butter-yellow)', delay: 0.45 },
+  { pos: { top: '22%', left: '3%' }, kind: 'sprig', size: 64, delay: 0.2, rot: -20 },
+
+  { pos: { top: '8%', right: '8%' }, size: 50, petal: 'var(--pastel-blue)', centre: 'var(--golden-brown)', delay: 0.35 },
+  { pos: { top: '20%', right: '4%' }, size: 34, petal: 'var(--butter-yellow)', centre: 'var(--dark-navy)', delay: 0.55 },
+  { pos: { top: '4%', right: '20%' }, kind: 'sprig', size: 54, delay: 0.4, rot: 30 },
+
+  { pos: { bottom: '7%', left: '7%' }, size: 56, petal: 'var(--pastel-blue)', centre: 'var(--butter-yellow)', delay: 0.5 },
+  { pos: { bottom: '20%', left: '4%' }, size: 32, petal: 'var(--butter-yellow)', centre: 'var(--golden-brown)', delay: 0.65 },
+  { pos: { bottom: '4%', left: '19%' }, kind: 'sprig', size: 60, delay: 0.6, rot: 15 },
+
+  { pos: { bottom: '6%', right: '5%' }, size: 76, petal: 'var(--butter-yellow)', centre: 'var(--golden-brown)', delay: 0.25 },
+  { pos: { bottom: '22%', right: '12%' }, size: 40, petal: 'var(--white)', centre: 'var(--butter-yellow)', delay: 0.5 },
+  { pos: { bottom: '5%', right: '18%' }, size: 34, petal: 'var(--pastel-blue)', centre: 'var(--dark-navy)', delay: 0.7 },
+  { pos: { bottom: '24%', right: '3%' }, kind: 'sprig', size: 58, delay: 0.45, rot: -35 },
+]
+
 function Home() {
   // Let the hero fill exactly the viewport below the (sticky) navbar on any device
   useEffect(() => {
@@ -30,12 +51,64 @@ function Home() {
 
   return (
     <>
-      <section className="hero">
-        <video className="hero-video" autoPlay muted loop playsInline preload="auto">
+      <section className={`hero ${loader === 'show' ? 'is-loading' : ''}`}>
+        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="auto">
           <source src="/media/hero-video.webm" type="video/webm" />
           <source src="/media/hero-video.mp4" type="video/mp4" />
         </video>
         <div className="hero-overlay" aria-hidden="true" />
+        {loader !== 'gone' && (
+          <div className={`hero-note ${loader === 'leaving' ? 'is-leaving' : ''}`} role="status">
+            <span className="note-blob note-blob--blue" aria-hidden="true" />
+            <span className="note-blob note-blob--yellow" aria-hidden="true" />
+            <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+              <defs>
+                <symbol id="note-flower" viewBox="-50 -50 100 100">
+                  {[0, 72, 144, 216, 288].map((a) => (
+                    <ellipse key={a} cx="0" cy="-25" rx="14" ry="23" transform={`rotate(${a})`} className="nf-petal" />
+                  ))}
+                  <circle r="12" className="nf-centre" />
+                </symbol>
+                <symbol id="note-sprig" viewBox="0 0 60 100">
+                  <path d="M30 98C30 70 28 40 32 4" className="ns-stem" />
+                  <path d="M31 70C18 66 10 56 10 46c12 2 20 10 21 24z" className="ns-leaf" />
+                  <path d="M31 52c13-4 20-14 20-24-12 2-19 10-20 24z" className="ns-leaf" />
+                  <path d="M32 30C21 27 15 19 15 11c10 1 16 8 17 19z" className="ns-leaf" />
+                </symbol>
+              </defs>
+            </svg>
+            {noteFlowers.map((f, i) => (
+              <span
+                key={i}
+                className={`note-deco ${f.kind === 'sprig' ? 'note-deco--sprig' : ''}`}
+                style={{
+                  ...f.pos,
+                  '--size': `${f.size}px`,
+                  '--petal': f.petal,
+                  '--centre': f.centre,
+                  '--delay': `${f.delay}s`,
+                  '--rot': `${f.rot || 0}deg`,
+                }}
+                aria-hidden="true"
+              >
+                <svg viewBox={f.kind === 'sprig' ? '0 0 60 100' : '-50 -50 100 100'}>
+                  <use href={f.kind === 'sprig' ? '#note-sprig' : '#note-flower'} />
+                </svg>
+              </span>
+            ))}
+            <svg className="hero-note-founder" viewBox="0 0 800 740" aria-hidden="true">
+              <circle className="ring-disc" cx="402" cy="364" r="330" />
+              <path className="ring-inner" pathLength="1" d="M123 525A322 322 0 0 1 292 61" />
+              <path className="ring-main" pathLength="1" d="M237 661A340 340 0 0 1 572 70A340 340 0 0 1 572 658" />
+                <g transform="translate(655 136) rotate(443)"><path className="ring-leaf ring-leaf--1" d="M0 0C6-11 22-11 30 0 22 11 6 11 0 0Z" /></g>
+                <g transform="translate(725 259) rotate(397)"><path className="ring-leaf ring-leaf--2" d="M0 0C6-11 22-11 30 0 22 11 6 11 0 0Z" /></g>
+                <g transform="translate(740 400) rotate(131)"><path className="ring-leaf ring-leaf--3" d="M0 0C6-11 22-11 30 0 22 11 6 11 0 0Z" /></g>
+                <g transform="translate(696 534) rotate(85)"><path className="ring-leaf ring-leaf--4" d="M0 0C6-11 22-11 30 0 22 11 6 11 0 0Z" /></g>
+              <image href="/media/loader-founder.webp" x="0" y="0" width="800" height="642" />
+            </svg>
+            <p className="hero-note-text">No sympathy. Just humanity.</p>
+          </div>
+        )}
         <div className="container hero-content">
           <p className="section-label hero-label">The Roberts Charitable Trust</p>
           <h1 className="hero-title">
