@@ -1,16 +1,17 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import SmartImage from '../components/SmartImage.jsx'
+import school from '../assets/initiatives/school.PNG'
+import family from '../assets/initiatives/family.jpeg'
+import women from '../assets/initiatives/women.PNG'
+import smallshop from '../assets/initiatives/smallshop.PNG'
+import care from '../assets/initiatives/care.jpeg'
+import talentsport from '../assets/initiatives/talentsport.jpeg'
 
 const keyAreas = [
   {
     tone: 'sky',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle className="icon-warm" cx="12" cy="5.5" r="2.2" />
-        <path d="M2 7A2.5 2.5 0 0 1 4.5 4.5H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 15z" />
-        <path d="M22 7a2.5 2.5 0 0 0-2.5-2.5H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 15z" />
-      </svg>
-    ),
+    image: school,
     title: 'Education – Building brighter futures',
     stat: { value: '10+', label: 'students sponsored' },
     paragraphs: [
@@ -21,14 +22,7 @@ const keyAreas = [
   },
   {
     tone: 'warm',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path className="icon-warm" d="M12 17s-3.5-2.2-3.5-4.4a2 2 0 0 1 3.5-1.2 2 2 0 0 1 3.5 1.2C15.5 14.8 12 17 12 17z" />
-        <path d="M3 10.5 12 3l9 7.5" />
-        <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5" />
-        <path d="M12 16.8s-3.2-2-3.2-4.1a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.1-3.2 4.1-3.2 4.1z" />
-      </svg>
-    ),
+    image: family,
     title: 'Family and individual support',
     stat: { value: '100+', label: 'families reached' },
     paragraphs: [
@@ -39,14 +33,7 @@ const keyAreas = [
   },
   {
     tone: 'sky',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path className="icon-warm" d="M12 15.5c2.2-3 2.5-6.5 0-10-2.5 3.5-2.2 7 0 10z" />
-        <path d="M12 19c3.5-2 5.5-5 5.5-8.5C15 11.2 13.4 13 12 15.5 10.6 13 9 11.2 6.5 10.5 6.5 14 8.5 17 12 19z" />
-        <path d="M12 15.5c2.2-3 2.5-6.5 0-10-2.5 3.5-2.2 7 0 10z" />
-        <path d="M4.5 13.5c.8 3.2 3.5 5.2 7.5 5.5 4-.3 6.7-2.3 7.5-5.5" />
-      </svg>
-    ),
+    image: women,
     title: "Women and girls' welfare",
     paragraphs: [
       'We believe every woman and girl deserves access to basic necessities, opportunities and an environment where she feels respected.',
@@ -55,15 +42,7 @@ const keyAreas = [
   },
   {
     tone: 'warm',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path className="icon-warm" d="M3.5 9.5 5 4.5h14l1.5 5z" />
-        <path d="M3.5 9.5 5 4.5h14l1.5 5" />
-        <path d="M3.5 9.5a2.1 2.1 0 0 0 4.2 0 2.1 2.1 0 0 0 4.3 0 2.1 2.1 0 0 0 4.3 0 2.1 2.1 0 0 0 4.2 0" />
-        <path d="M5 11.5V20h14v-8.5" />
-        <path d="M9.5 20v-5h5v5" />
-      </svg>
-    ),
+    image: smallshop,
     title: 'Supporting small livelihoods',
     paragraphs: [
       'We believe in supporting people who work hard every day to make a living.',
@@ -72,13 +51,7 @@ const keyAreas = [
   },
   {
     tone: 'sky',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path className="icon-warm" d="M12 20.2s-7.2-4.5-9-8.8C1.6 8 3.8 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.5 4.3 6.9-1.8 4.3-9 8.8-9 8.8z" />
-        <path d="M12 20.2s-7.2-4.5-9-8.8C1.6 8 3.8 4.5 7.3 4.5c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.5 4.3 6.9-1.8 4.3-9 8.8-9 8.8z" />
-        <path d="M8.5 11.5c1 1.4 2.2 2.1 3.5 2.1s2.5-.7 3.5-2.1" />
-      </svg>
-    ),
+    image: care,
     title: 'Care, companionship and human connection',
     paragraphs: [
       'We believe that not everything has to be given in the form of money or material assistance.',
@@ -88,16 +61,7 @@ const keyAreas = [
   },
   {
     tone: 'warm',
-    icon: (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path className="icon-warm" d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0V4z" />
-        <path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0V4z" />
-        <path d="M7.5 6H4.5a2 2 0 0 0-2 2v.5a3 3 0 0 0 3 3h2" />
-        <path d="M16.5 6h3a2 2 0 0 1 2 2v.5a3 3 0 0 1-3 3h-2" />
-        <path d="M12 14v5" />
-        <path d="M8 20h8" />
-      </svg>
-    ),
+    image: talentsport,
     title: 'Sports and young talent',
     paragraphs: [
       'We believe that every dream deserves a chance.',
@@ -185,7 +149,9 @@ function Initiatives() {
                   <div className="kind-visual" aria-hidden="true">
                     <span className="kind-number">{String(i + 1).padStart(2, '0')}</span>
                     <div className="kind-blob">
-                      <div className="kind-icon">{area.icon}</div>
+                      <div className="kind-photo">
+                        <SmartImage src={area.image} alt="" />
+                      </div>
                     </div>
                     {area.stat && (
                       <div className="kind-stat">
