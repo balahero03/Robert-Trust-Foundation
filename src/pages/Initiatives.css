@@ -83,7 +83,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 260px;
+  min-height: 320px;
 }
 
 .kind-number {
@@ -102,8 +102,8 @@
 
 .kind-blob {
   position: relative;
-  width: 220px;
-  height: 220px;
+  width: 300px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,35 +129,22 @@
 
 .kind-chapter:hover .kind-blob { transform: rotate(-4deg) scale(1.03); }
 
-.kind-icon {
-  width: 104px;
-  height: 104px;
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow:
-    0 0 0 10px rgba(255, 255, 255, 0.55),
-    0 14px 30px rgba(25, 54, 91, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--dark-navy);
-  transition: transform 0.4s ease;
+.kind-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.7), 0 16px 34px rgba(25, 54, 91, 0.16);
 }
-.kind-chapter:hover .kind-icon { transform: rotate(4deg); }
-
-.kind-icon svg {
-  width: 50px;
-  height: 50px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.kind-photo > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+  transition: transform 0.6s ease;
 }
-.kind-icon svg .icon-warm {
-  fill: var(--butter-yellow);
-  stroke: none;
-}
+.kind-chapter:hover .kind-photo > * { transform: scale(1.05); }
 
 .kind-stat {
   position: absolute;
@@ -248,24 +235,22 @@
     border-left: 4px solid var(--butter-yellow);
     border-radius: 4px 14px 14px 4px;
   }
-  .kind-knot { top: 110px; }
-  .kind-visual { justify-content: flex-start; min-height: 220px; }
+  .kind-knot { top: 130px; }
+  .kind-visual { justify-content: flex-start; min-height: 270px; }
   .kind-number,
   .kind-chapter:nth-child(even) .kind-number { left: auto; right: 0; font-size: 84px; }
-  .kind-blob { width: 190px; height: 190px; }
+  .kind-blob { width: 240px; height: 240px; }
   .kind-stat,
-  .kind-chapter:nth-child(even) .kind-stat { left: 150px; right: auto; }
+  .kind-chapter:nth-child(even) .kind-stat { left: 190px; right: auto; }
 }
 
 @media (max-width: 480px) {
   .kind-thread { --thread-x: 14px; }
   .kind-chapter { padding-left: 42px; }
   .kind-knot { width: 32px; height: 32px; }
-  .kind-blob { width: 160px; height: 160px; }
-  .kind-icon { width: 84px; height: 84px; }
-  .kind-icon svg { width: 40px; height: 40px; }
+  .kind-blob { width: 200px; height: 200px; }
   .kind-stat,
-  .kind-chapter:nth-child(even) .kind-stat { left: 120px; }
+  .kind-chapter:nth-child(even) .kind-stat { left: 150px; }
   .kind-title { font-size: 22px; }
   .kind-lead { font-size: 16px; }
 }
@@ -274,9 +259,9 @@
   .kind-blob,
   .kind-curve path { animation: none; }
   .kind-blob,
-  .kind-icon,
+  .kind-photo > *,
   .kind-knot { transition: none; }
   .kind-chapter:hover .kind-blob,
-  .kind-chapter:hover .kind-icon { transform: none; }
+  .kind-chapter:hover .kind-photo > * { transform: none; }
   .kind-chapter:hover .kind-knot { transform: translate(-50%, -50%); }
 }
