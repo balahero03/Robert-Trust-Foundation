@@ -80,21 +80,24 @@ function Impact() {
           </div>
 
           <div className="story-grid">
-            {stories.map((s) => (
-              <div key={s.title} className="card card-hover story-card">
+            {stories.map((s, idx) => (
+              <article
+                key={s.title}
+                className={`card card-hover story-card${idx % 2 === 1 ? ' story-card-reverse' : ''}`}
+              >
                 <div className="story-images">
                   {s.images.map((img, i) => (
                     <SmartImage key={i} src={img} alt={s.title} />
                   ))}
                 </div>
                 <div className="story-body">
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
                   <div className="tag-row">
                     <span className="tag">{s.tag}</span>
                   </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
