@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx'
 import PageLoader from './components/PageLoader.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import BackToTop from './components/BackToTop.jsx'
+import DonatePopup from './components/DonatePopup.jsx'
 import Home from './pages/Home.jsx'
 import './pages/Home.css'
 import './pages/Pages.css'
@@ -45,6 +46,7 @@ function App() {
       </main>
       <Footer />
       <BackToTop />
+      <DonatePopup />
     </>
   )
 }

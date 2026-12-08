@@ -1,6 +1,10 @@
 import { useFormSubmit } from '../hooks/useFormSubmit.js'
 import FormStatus, { SubmitButton } from '../components/FormStatus.jsx'
 
+// Approximate position of Koodamakkam, Poonamallee. Replace with the exact spot:
+// on openstreetmap.org right-click the building > "Show address" to copy lat/lon.
+const MAP = { lat: 13.0425, lon: 80.1 }
+
 function Contact() {
   const { status, handleSubmit } = useFormSubmit()
 
@@ -50,7 +54,21 @@ function Contact() {
               <p>therobertscharitabletrust@gmail.com</p>
               <p>+91 73588 00294</p>
             </div>
-            <div className="map-placeholder">Map Placeholder</div>
+            <div className="map-embed">
+              <iframe
+                title="Map showing The Roberts Charitable Trust, Koodamakkam, Poonamallee, Chennai"
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${MAP.lon - 0.01}%2C${MAP.lat - 0.006}%2C${MAP.lon + 0.01}%2C${MAP.lat + 0.006}&layer=mapnik&marker=${MAP.lat}%2C${MAP.lon}`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <a
+                href={`https://www.openstreetmap.org/?mlat=${MAP.lat}&mlon=${MAP.lon}#map=16/${MAP.lat}/${MAP.lon}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View larger map
+              </a>
+            </div>
           </div>
         </div>
       </section>
