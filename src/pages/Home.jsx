@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import donateIcon from '../assets/icons/donate.png'
 import volunteerIcon from '../assets/icons/volunteer.png'
@@ -34,6 +34,38 @@ const noteFlowers = [
 ]
 
 function Home() {
+  const videoRef = useRef(null)
+  const [loader, setLoader] = useState('show') // 'show' | 'leaving' | 'gone'
+
+  // Show the loader until the hero video can play, then lift it away
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return undefined
+    if (video.readyState >= 3) {
+      setLoader('gone')
+      return undefined
+    }
+    const shownAt = Date.now()
+    let timer
+    function reveal() {
+      const wait = Math.max(0, 1400 - (Date.now() - shownAt))
+      clearTimeout(timer)
+      timer = setTimeout(() => {
+        setLoader((s) => (s === 'show' ? 'leaving' : s))
+        timer = setTimeout(() => setLoader('gone'), 900)
+      }, wait)
+    }
+    const fallback = setTimeout(reveal, 9000)
+    video.addEventListener('canplay', reveal, { once: true })
+    video.addEventListener('error', reveal, { once: true })
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(fallback)
+      video.removeEventListener('canplay', reveal)
+      video.removeEventListener('error', reveal)
+    }
+  }, [])
+
   // Let the hero fill exactly the viewport below the (sticky) navbar on any device
   useEffect(() => {
     const nav = document.querySelector('.navbar')
