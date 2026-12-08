@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 import SmartImage from '../components/SmartImage.jsx'
-import eduHelp1 from '../assets/initiatives/Edu-help11.PNG'
-import eduHelp2 from '../assets/initiatives/Edu-help12.PNG'
-import talent from '../assets/initiatives/Talent.PNG'
-import celeb from '../assets/initiatives/Celeb.PNG'
-import bajjiShop from '../assets/initiatives/bajji-shop.png'
-import safeHomeShop from '../assets/initiatives/safe-home-shop.png'
+import eduHelp from '../assets/impact/Edu-help12.PNG'
+import talent from '../assets/impact/Talent.PNG'
+import celeb from '../assets/impact/Celeb.PNG'
+import bajjiShop from '../assets/impact/bajji-shop.png'
+import safeHomeShop from '../assets/impact/safe-home-shop.png'
 
 const stats = [
   { value: 10, suffix: '+', label: 'Students', sub: 'Education sponsorship' },
@@ -16,7 +15,7 @@ const stats = [
 
 const stories = [
   {
-    images: [eduHelp1, eduHelp2],
+    images: [eduHelp],
     title: 'Keeping a Little Girl in School',
     text: "When her family could no longer afford the cost of schooling, this bright young girl was at risk of dropping out. Our financial aid now covers her school fees, uniforms, books and other essentials, so she can keep going to class with confidence. Today she studies with a smile on her face and big dreams ahead — proof that a little support can keep a child's education, and future, on track.",
     tag: 'Education Sponsorship',
@@ -81,21 +80,24 @@ function Impact() {
           </div>
 
           <div className="story-grid">
-            {stories.map((s) => (
-              <div key={s.title} className="card card-hover story-card">
+            {stories.map((s, idx) => (
+              <article
+                key={s.title}
+                className={`card card-hover story-card${idx % 2 === 1 ? ' story-card-reverse' : ''}`}
+              >
                 <div className="story-images">
                   {s.images.map((img, i) => (
                     <SmartImage key={i} src={img} alt={s.title} />
                   ))}
                 </div>
                 <div className="story-body">
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
                   <div className="tag-row">
                     <span className="tag">{s.tag}</span>
                   </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>

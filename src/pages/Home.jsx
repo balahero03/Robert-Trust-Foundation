@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import donateIcon from '../assets/icons/donate.png'
 import volunteerIcon from '../assets/icons/volunteer.png'
@@ -34,33 +34,18 @@ const noteFlowers = [
 ]
 
 function Home() {
-  const videoRef = useRef(null)
-  const [loader, setLoader] = useState('show') // 'show' | 'leaving' | 'gone'
-
+  // Let the hero fill exactly the viewport below the (sticky) navbar on any device
   useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-    if (video.readyState >= 3) {
-      setLoader('gone')
-      return
-    }
-    const shownAt = Date.now()
-    let timer
-    function reveal() {
-      const wait = Math.max(0, 1400 - (Date.now() - shownAt))
-      timer = setTimeout(() => {
-        setLoader((s) => (s === 'show' ? 'leaving' : s))
-        timer = setTimeout(() => setLoader('gone'), 900)
-      }, wait)
-    }
-    const fallback = setTimeout(reveal, 9000)
-    video.addEventListener('canplay', reveal, { once: true })
-    video.addEventListener('error', reveal, { once: true })
+    const nav = document.querySelector('.navbar')
+    if (!nav) return undefined
+    const root = document.documentElement
+    const update = () => root.style.setProperty('--nav-h', `${nav.offsetHeight}px`)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(nav)
     return () => {
-      clearTimeout(timer)
-      clearTimeout(fallback)
-      video.removeEventListener('canplay', reveal)
-      video.removeEventListener('error', reveal)
+      ro.disconnect()
+      root.style.removeProperty('--nav-h')
     }
   }, [])
 

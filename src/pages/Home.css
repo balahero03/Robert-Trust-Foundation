@@ -1,6 +1,9 @@
 .hero {
   position: relative;
-  min-height: 86vh;
+  /* Fill the screen below the navbar; vh is the fallback for older browsers */
+  height: calc(100vh - var(--nav-h, 80px));
+  height: calc(100svh - var(--nav-h, 80px));
+  min-height: 460px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -21,7 +24,7 @@
 .hero-content {
   position: relative;
   z-index: 1;
-  padding: 120px 24px;
+  padding: 48px 24px;
 }
 .hero-label { color: var(--butter-yellow); font-size: 15px; }
 .hero-title {
@@ -54,8 +57,7 @@
 .hero-actions .btn { font-size: 17px; }
 
 @media (max-width: 760px) {
-  .hero { min-height: 70vh; }
-  .hero-content { padding: 72px 24px; }
+  .hero-content { padding: 32px 24px; }
   .hero-title { font-size: 28px; white-space: normal; }
 }
 
