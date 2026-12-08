@@ -33,15 +33,20 @@ const noteFlowers = [
   { pos: { bottom: '24%', right: '3%' }, kind: 'sprig', size: 58, delay: 0.45, rot: -35 },
 ]
 
+// Module-level so the intro loader plays once per page load, not on every visit to Home
+let loaderPlayed = false
+
 function Home() {
   const videoRef = useRef(null)
-  const [loader, setLoader] = useState('show') // 'show' | 'leaving' | 'gone'
+  const [loader, setLoader] = useState(loaderPlayed ? 'gone' : 'show') // 'show' | 'leaving' | 'gone'
 
   // Show the loader until the hero video can play, then lift it away
   useEffect(() => {
+    if (loaderPlayed) return undefined
     const video = videoRef.current
     if (!video) return undefined
     if (video.readyState >= 3) {
+      loaderPlayed = true
       setLoader('gone')
       return undefined
     }
@@ -52,7 +57,10 @@ function Home() {
       clearTimeout(timer)
       timer = setTimeout(() => {
         setLoader((s) => (s === 'show' ? 'leaving' : s))
-        timer = setTimeout(() => setLoader('gone'), 900)
+        timer = setTimeout(() => {
+          loaderPlayed = true
+          setLoader('gone')
+        }, 900)
       }, wait)
     }
     const fallback = setTimeout(reveal, 9000)
@@ -157,8 +165,24 @@ function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
+      <section className="section vision">
+        <svg className="vision-deco vision-deco--left" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="40" cy="60" r="90" className="vd-blob" />
+          <circle cx="30" cy="230" r="55" className="vd-ring" />
+          <path d="M20 150 C60 130 90 170 130 150" className="vd-twine" />
+          <circle cx="120" cy="40" r="6" className="vd-dot" />
+          <circle cx="150" cy="260" r="9" className="vd-dot" />
+          <circle cx="90" cy="110" r="4" className="vd-dot" />
+        </svg>
+        <svg className="vision-deco vision-deco--right" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="160" cy="240" r="95" className="vd-blob" />
+          <circle cx="170" cy="70" r="50" className="vd-ring" />
+          <path d="M70 150 C110 170 140 130 180 150" className="vd-twine" />
+          <circle cx="80" cy="260" r="6" className="vd-dot" />
+          <circle cx="50" cy="40" r="9" className="vd-dot" />
+          <circle cx="110" cy="190" r="4" className="vd-dot" />
+        </svg>
+        <div className="container vision-content">
           <p className="section-label">Our Vision</p>
           <h2 className="section-title">Expanding the love boundaries</h2>
           <p className="section-text">

@@ -79,6 +79,23 @@ function About() {
           </g>
         </svg>
 
+        <svg className="mission-deco mission-deco--left" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="40" cy="60" r="90" className="md-blob" />
+          <circle cx="30" cy="230" r="55" className="md-ring" />
+          <path d="M20 150 C60 130 90 170 130 150" className="md-twine" />
+          <circle cx="120" cy="40" r="6" className="md-dot" />
+          <circle cx="150" cy="260" r="9" className="md-dot" />
+          <circle cx="90" cy="110" r="4" className="md-dot" />
+        </svg>
+        <svg className="mission-deco mission-deco--right" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="160" cy="240" r="95" className="md-blob" />
+          <circle cx="170" cy="70" r="50" className="md-ring" />
+          <path d="M70 150 C110 170 140 130 180 150" className="md-twine" />
+          <circle cx="80" cy="260" r="6" className="md-dot" />
+          <circle cx="50" cy="40" r="9" className="md-dot" />
+          <circle cx="110" cy="190" r="4" className="md-dot" />
+        </svg>
+
         <div className="container mission-content">
           <p className="section-label">Our Mission</p>
           <h2 className="section-title">Spreading Love, Being the Change</h2>
@@ -110,7 +127,6 @@ function About() {
               <div key={v.title} className="value-hang" style={{ '--i': i }}>
                 <div className="value-tag">
                   <span className="value-stamp">{v.icon}</span>
-                  <span className="value-num">0{i + 1}</span>
                   <h3>{v.title}</h3>
                   <p>{v.text}</p>
                 </div>
