@@ -98,3 +98,209 @@
   font-weight: 700;
   color: var(--dark-navy);
 }
+
+/* Video loading: a handwritten note that lifts away when the video is ready */
+.hero-note {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  overflow: hidden;
+  background-color: var(--pale-blue-white);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 33px,
+    var(--pastel-blue) 33px 34px
+  );
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.85s ease;
+}
+.hero-note.is-leaving {
+  transform: translateY(-100%) rotate(-1.5deg);
+  opacity: 0.6;
+}
+
+/* Loader: the founder with the children, a golden ring growing around them */
+.hero-note-founder {
+  width: min(280px, 68vw);
+  height: auto;
+  overflow: visible;
+}
+.hero-note-founder image {
+  animation: founder-in 0.9s ease-out both;
+}
+.ring-main,
+.ring-inner {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.ring-main {
+  stroke: var(--butter-yellow);
+  stroke-width: 11;
+  animation: ring-grow 5.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.ring-inner {
+  stroke: var(--golden-brown);
+  stroke-width: 4;
+  opacity: 0.7;
+  animation: ring-inner 5.5s ease-out infinite;
+}
+.ring-leaf {
+  fill: var(--butter-yellow);
+  stroke: var(--golden-brown);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transform: scale(0);
+}
+.ring-leaf--1 { animation: leaf-1 5.5s ease-out infinite; }
+.ring-leaf--2 { animation: leaf-2 5.5s ease-out infinite; }
+.ring-leaf--3 { animation: leaf-3 5.5s ease-out infinite; }
+.ring-leaf--4 { animation: leaf-4 5.5s ease-out infinite; }
+
+.ring-leaf--2,
+.ring-leaf--4 { fill: var(--golden-brown); }
+
+/* Garden around the loader */
+.note-blob {
+  position: absolute;
+  border-radius: 58% 42% 55% 45% / 48% 58% 42% 52%;
+  pointer-events: none;
+}
+.note-blob--blue {
+  width: 46vmax;
+  height: 46vmax;
+  top: -18vmax;
+  right: -14vmax;
+  background: var(--pastel-blue);
+}
+.note-blob--yellow {
+  width: 40vmax;
+  height: 40vmax;
+  bottom: -18vmax;
+  left: -12vmax;
+  background: var(--butter-yellow);
+  opacity: 0.35;
+}
+
+.note-deco {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: rotate(var(--rot));
+  pointer-events: none;
+}
+.note-deco--sprig { height: calc(var(--size) * 1.6); }
+.note-deco svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation:
+    nf-bloom 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) both,
+    nf-sway 5s ease-in-out calc(var(--delay) + 0.9s) infinite alternate;
+}
+.note-deco--sprig svg { transform-origin: 50% 100%; }
+.nf-petal {
+  fill: var(--petal);
+  stroke: var(--dark-navy);
+  stroke-opacity: 0.18;
+  stroke-width: 2;
+}
+.nf-centre { fill: var(--centre); }
+.ns-stem {
+  fill: none;
+  stroke: var(--golden-brown);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.ns-leaf { fill: var(--golden-brown); opacity: 0.75; }
+.ns-leaf:nth-child(3) { fill: var(--butter-yellow); opacity: 1; }
+
+@keyframes nf-bloom {
+  from { transform: scale(0) rotate(-90deg); }
+  to { transform: scale(1) rotate(0); }
+}
+@keyframes nf-sway {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+
+.ring-disc {
+  fill: var(--white);
+  animation: founder-in 0.9s ease-out both;
+}
+.hero-note-founder,
+.hero-note-text { position: relative; }
+
+.hero-note-text {
+  color: var(--dark-navy);
+  font-size: 16px;
+  letter-spacing: 0.2px;
+  opacity: 0.8;
+}
+
+@keyframes founder-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ring-grow {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  48%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ring-inner {
+  0%, 14% { stroke-dashoffset: 1; opacity: 0.7; }
+  34%, 86% { stroke-dashoffset: 0; opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes leaf-1 {
+  0%, 33% { transform: scale(0); opacity: 1; }
+  40%, 86% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes leaf-2 {
+  0%, 37% { transform: scale(0); opacity: 1; }
+  44%, 86% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes leaf-3 {
+  0%, 41% { transform: scale(0); opacity: 1; }
+  48%, 86% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes leaf-4 {
+  0%, 45% { transform: scale(0); opacity: 1; }
+  52%, 86% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* Hold the headline animation until the note lifts */
+.hero.is-loading .hero-content,
+.hero.is-loading .hero-content * {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-deco svg,
+  .ring-disc,
+  .hero-note-founder image,
+  .ring-main,
+  .ring-inner,
+  .ring-leaf { animation: none; }
+  .ring-main,
+  .ring-inner { stroke-dashoffset: 0; }
+  .ring-leaf { transform: none; }
+  .hero-note { transition: opacity 0.3s ease; }
+  .hero-note.is-leaving { transform: none; opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  .note-deco { width: calc(var(--size) * 0.7); height: calc(var(--size) * 0.7); }
+  .note-deco--sprig { height: calc(var(--size) * 1.1); }
+}
