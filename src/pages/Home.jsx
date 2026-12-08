@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import donateIcon from '../assets/icons/donate.png'
 import volunteerIcon from '../assets/icons/volunteer.png'
@@ -12,6 +13,21 @@ const highlights = [
 ]
 
 function Home() {
+  // Let the hero fill exactly the viewport below the (sticky) navbar on any device
+  useEffect(() => {
+    const nav = document.querySelector('.navbar')
+    if (!nav) return undefined
+    const root = document.documentElement
+    const update = () => root.style.setProperty('--nav-h', `${nav.offsetHeight}px`)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(nav)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--nav-h')
+    }
+  }, [])
+
   return (
     <>
       <section className="hero">
