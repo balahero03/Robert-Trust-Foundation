@@ -1,17 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import SmartImage from '../components/SmartImage.jsx'
+import Gallery from '../components/Gallery.jsx'
 import { Link } from 'react-router-dom'
-import donateIcon from '../assets/icons/donate.png'
-import volunteerIcon from '../assets/icons/volunteer.png'
-import partnerIcon from '../assets/icons/partner.png'
-import spreadIcon from '../assets/icons/spread-the-word.png'
 
-const highlights = [
-  { icon: donateIcon, title: 'Donate' },
-  { icon: volunteerIcon, title: 'Volunteer' },
-  { icon: partnerIcon, title: 'Partner' },
-  { icon: spreadIcon, title: 'Spread the Word' },
-]
 
 const noteFlowers = [
   // corner flowers and leafy sprigs for the video loader
@@ -232,22 +223,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="section get-involved">
-        <div className="container">
-          <p className="section-label">Get Involved</p>
-          <h2 className="section-title">You can help us</h2>
-          <div className="badge-grid">
-            {highlights.map((h) => (
-              <div key={h.title} className="badge">
-                <div className="badge-circle">
-                  <span className="badge-mark" style={{ WebkitMaskImage: `url(${h.icon})`, maskImage: `url(${h.icon})` }} />
-                </div>
-                <h3 className="badge-label">{h.title}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Gallery />
     </>
   )
 }

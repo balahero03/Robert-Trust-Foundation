@@ -40,13 +40,48 @@
   flex-wrap: wrap;
 }
 .navbar-links a {
+  position: relative;
   font-size: 14px;
   font-weight: 600;
   color: var(--dark-navy);
-  padding-bottom: 4px;
-  border-bottom: 2px solid transparent;
+  padding: 6px 0 8px;
+  transition: color 0.2s ease;
 }
-.navbar-links a.active { border-color: var(--butter-yellow); }
+/* A small heart marks the current page instead of a plain underline */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 12px;
+  height: 11px;
+  transform: translateX(-50%) scale(0);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20s-8-5-10-10C.6 6.4 2.8 2 7 2c2.2 0 3.8 1.3 5 3 1.2-1.7 2.8-3 5-3 4.2 0 6.4 4.4 5 8-2 5-10 10-10 10z' fill='none' stroke='%23B17A19' stroke-width='2.4'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.navbar-links a:hover { color: var(--golden-brown); }
+.navbar-links a:hover::after {
+  opacity: 0.7;
+  transform: translateX(-50%) scale(0.85);
+}
+.navbar-links a.active { color: var(--dark-navy); }
+.navbar-links a.active::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20s-8-5-10-10C.6 6.4 2.8 2 7 2c2.2 0 3.8 1.3 5 3 1.2-1.7 2.8-3 5-3 4.2 0 6.4 4.4 5 8-2 5-10 10-10 10z' fill='%23FFD84D' stroke='%23B17A19' stroke-width='1.6'/%3E%3C/svg%3E");
+  animation: nav-heart-pop 0.6s ease both;
+}
+@keyframes nav-heart-pop {
+  0% { transform: translateX(-50%) scale(0); }
+  50% { transform: translateX(-50%) scale(1.35); }
+  70% { transform: translateX(-50%) scale(0.9); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar-links a::after { transition: none; }
+  .navbar-links a.active::after { animation: none; }
+}
 .navbar-cta { white-space: nowrap; }
 .navbar-menu { display: contents; }
 .navbar-toggle { display: none; }
@@ -88,10 +123,18 @@
     padding: 11px 12px;
     border-bottom: 1px solid var(--light-blue);
   }
-  .navbar-links a.active {
-    border-color: var(--light-blue);
-    color: var(--golden-brown);
-    box-shadow: inset 3px 0 0 var(--butter-yellow);
+  /* On mobile the heart sits to the right of the current page */
+  .navbar-links a::after {
+    left: auto;
+    right: 14px;
+    bottom: 50%;
+    transform: translateY(50%) scale(0);
+  }
+  .navbar-links a:hover::after { transform: translateY(50%) scale(0.85); }
+  .navbar-links a.active { color: var(--golden-brown); }
+  .navbar-links a.active::after {
+    transform: translateY(50%) scale(1);
+    animation: none;
   }
   .navbar-cta { justify-content: center; margin-top: 12px; }
 }
