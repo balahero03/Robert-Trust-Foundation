@@ -6,7 +6,7 @@ import family from '../assets/initiatives/family.jpeg'
 import women from '../assets/initiatives/women.PNG'
 import smallshop from '../assets/initiatives/smallshop.PNG'
 import care from '../assets/initiatives/care.jpeg'
-import talentsport from '../assets/initiatives/talentsport.jpeg'
+import talentsport from '../assets/initiatives/talentsport.PNG'
 
 const keyAreas = [
   {
