@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import SmartImage from '../components/SmartImage.jsx'
 import Gallery from '../components/Gallery.jsx'
 import { Link } from 'react-router-dom'
@@ -25,8 +25,24 @@ const noteFlowers = [
   { pos: { bottom: '24%', right: '3%' }, kind: 'sprig', size: 58, delay: 0.45, rot: -35 },
 ]
 
-// Module-level so the intro loader plays once per page load, not on every visit to Home
-let loaderPlayed = false
+// The intro loader plays only on the first visit in a browsing session.
+// Module flag covers in-app navigation; sessionStorage covers reloads.
+const LOADER_KEY = 'rct-intro-played'
+let loaderPlayed = (() => {
+  try {
+    return sessionStorage.getItem(LOADER_KEY) === '1'
+  } catch {
+    return false
+  }
+})()
+function markLoaderPlayed() {
+  loaderPlayed = true
+  try {
+    sessionStorage.setItem(LOADER_KEY, '1')
+  } catch {
+    /* storage unavailable: the module flag still prevents repeats */
+  }
+}
 
 function Home() {
   const videoRef = useRef(null)
@@ -38,7 +54,7 @@ function Home() {
     const video = videoRef.current
     if (!video) return undefined
     if (video.readyState >= 3) {
-      loaderPlayed = true
+      markLoaderPlayed()
       setLoader('gone')
       return undefined
     }
@@ -50,7 +66,7 @@ function Home() {
       timer = setTimeout(() => {
         setLoader((s) => (s === 'show' ? 'leaving' : s))
         timer = setTimeout(() => {
-          loaderPlayed = true
+          markLoaderPlayed()
           setLoader('gone')
         }, 900)
       }, wait)
@@ -65,6 +81,20 @@ function Home() {
       video.removeEventListener('error', reveal)
     }
   }, [])
+
+  // While the full-screen loader is up (including while it lifts away), hide the navbar
+  // and keep the page from scrolling underneath it
+  useLayoutEffect(() => {
+    if (loader === 'gone') return undefined
+    const root = document.documentElement
+    const prev = document.body.style.overflow
+    root.classList.add('intro-active')
+    document.body.style.overflow = 'hidden'
+    return () => {
+      root.classList.remove('intro-active')
+      document.body.style.overflow = prev
+    }
+  }, [loader])
 
   // Let the hero fill exactly the viewport below the (sticky) navbar on any device
   useEffect(() => {
