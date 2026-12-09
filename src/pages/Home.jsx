@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SmartImage from '../components/SmartImage.jsx'
 import { Link } from 'react-router-dom'
 import donateIcon from '../assets/icons/donate.png'
 import volunteerIcon from '../assets/icons/volunteer.png'
@@ -190,6 +191,45 @@ function Home() {
           </p>
           <Link to="/about" className="btn btn-primary" style={{ marginTop: 24 }}>Know More About Us</Link>          
         </div> 
+      </section>
+
+      <section className="section">
+        <div className="container split">
+          <div>
+            <p className="section-label">Meet Our Founder</p>
+            <h2 className="section-title">Every change begins with one brave heart.</h2>
+            
+            <p className="section-text" style={{ marginTop: 14 }}>
+              I have come to understand that sometimes, the hardest part of going through a difficult time isn't just what we experience, but how the world chooses to respond to it.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              There are moments when people don't need sympathy, pity, or even words. They simply need someone to stand beside them, treat them with kindness, and remind them that they matter.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              I wanted to create something that goes beyond giving and receiving. A space where people are not defined by their circumstances, where support never comes at the cost of dignity, and where every individual is treated as a fellow human being.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              For me, this trust is not just about providing financial assistance or fulfilling needs. It is about showing up, sharing time, listening without judgement, offering a helping hand, and making people feel seen, valued, and loved.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              We may not be able to change every circumstance someone goes through, but we can change how they feel while going through it.
+            </p>
+            <p className="section-text" style={{ marginTop: 14 }}>
+              And that is what I hope we continue to do, one person, one family, and one act of kindness at a time.
+            </p>
+            <strong>No sympathy. Just humanity.</strong>.  
+            <p className="founder-sign">— With Love,</p>
+            <p className="founder-sign">Shalini Robert, Founder</p>
+          </div>
+          <div className="founder-photos">
+            <figure className="photo-polaroid">
+              <SmartImage src="/media/image1.png" alt="Shalini Robert" loading="eager" />
+            </figure>
+            <figure className="photo-arch">
+              <SmartImage src="/media/image2.png" alt="Shalini Robert at work" loading="eager" />
+            </figure>
+          </div>
+        </div>
       </section>
 
       <section className="section get-involved">

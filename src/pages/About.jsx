@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import SmartImage from '../components/SmartImage.jsx'
 
 const values = [
   { icon: '❤️', title: 'Compassion', text: 'We lead with love and treat every child and family with dignity.' },
@@ -20,42 +19,90 @@ function About() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container split">
-          <div>
-            <p className="section-label">Meet Our Founder</p>
-            <h2 className="section-title">Every change begins with one brave heart.</h2>
-            
-            <p className="section-text" style={{ marginTop: 14 }}>
-              I have come to understand that sometimes, the hardest part of going through a difficult time isn't just what we experience, but how the world chooses to respond to it.
+      <section className="section story-section">
+        <svg className="story-deco story-deco--left" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="40" cy="60" r="90" className="sd-blob" />
+          <circle cx="30" cy="230" r="55" className="sd-ring" />
+          <path d="M20 150 C60 130 90 170 130 150" className="sd-twine" />
+          <circle cx="120" cy="40" r="6" className="sd-dot" />
+          <circle cx="150" cy="260" r="9" className="sd-dot" />
+        </svg>
+        <svg className="story-deco story-deco--right" viewBox="0 0 200 300" aria-hidden="true">
+          <circle cx="160" cy="240" r="95" className="sd-blob" />
+          <circle cx="170" cy="70" r="50" className="sd-ring" />
+          <path d="M70 150 C110 170 140 130 180 150" className="sd-twine" />
+          <circle cx="80" cy="260" r="6" className="sd-dot" />
+          <circle cx="50" cy="40" r="9" className="sd-dot" />
+        </svg>
+
+        <div className="container story-content">
+          <header className="story-head">
+            <p className="section-label">Our Story</p>
+            <h2 className="section-title">Why we exist</h2>
+            <span className="story-date">Founded on August 16, 2024 · In loving memory of Robert</span>
+          </header>
+
+          <div className="story-lead">
+            <p>
+              The Roberts Charitable Trust was founded on August 16, 2024, in loving memory of Robert, whose name and place in our founder's heart continue to inspire this journey.
             </p>
-            <p className="section-text" style={{ marginTop: 14 }}>
-              There are moments when people don't need sympathy, pity, or even words. They simply need someone to stand beside them, treat them with kindness, and remind them that they matter.
-            </p>
-            <p className="section-text" style={{ marginTop: 14 }}>
-              I wanted to create something that goes beyond giving and receiving. A space where people are not defined by their circumstances, where support never comes at the cost of dignity, and where every individual is treated as a fellow human being.
-            </p>
-            <p className="section-text" style={{ marginTop: 14 }}>
-              For me, this trust is not just about providing financial assistance or fulfilling needs. It is about showing up, sharing time, listening without judgement, offering a helping hand, and making people feel seen, valued, and loved.
-            </p>
-            <p className="section-text" style={{ marginTop: 14 }}>
-              We may not be able to change every circumstance someone goes through, but we can change how they feel while going through it.
-            </p>
-            <p className="section-text" style={{ marginTop: 14 }}>
-              And that is what I hope we continue to do, one person, one family, and one act of kindness at a time.
-            </p>
-            <strong>No sympathy. Just humanity.</strong>.  
-            <p className="founder-sign">— With Love,</p>
-            <p className="founder-sign">Shalini Robert, Founder</p>
+            <p>But the story of this trust goes beyond its founding date.</p>
           </div>
-          <div className="founder-photos">
-            <figure className="photo-polaroid">
-              <SmartImage src="/media/image1.png" alt="Shalini Robert" loading="eager" />
-            </figure>
-            <figure className="photo-arch">
-              <SmartImage src="/media/image2.png" alt="Shalini Robert at work" loading="eager" />
-            </figure>
+
+          <ol className="story-steps">
+            <li className="story-step">
+              <span className="story-step-dot" aria-hidden="true" />
+              <p>It began with a deeply personal experience that changed the way our founder looked at the world and the importance of human kindness.</p>
+              <p>
+                Having experienced an unimaginable personal loss in the presence of people who chose to record a moment of vulnerability rather than offer compassion, our founder understood how deeply a person's actions can affect someone who is already hurting.
+              </p>
+            </li>
+            <li className="story-step">
+              <span className="story-step-dot" aria-hidden="true" />
+              <p>That experience left behind a question that eventually became the foundation of this trust:</p>
+              <blockquote className="story-question">
+                What if, instead of making someone feel like an object of sympathy, we made them feel like a fellow human being deserving of love, dignity and respect?
+              </blockquote>
+            </li>
+            <li className="story-step">
+              <span className="story-step-dot" aria-hidden="true" />
+              <p>
+                The intention was never to create a space where people would be looked at with pity. It was to create a community where people could feel comfortable, accepted and supported without having to explain or justify their circumstances.
+              </p>
+              <p>
+                What started as a small initiative of sharing sweet Pongal with people living on the streets gradually grew into something much bigger.
+              </p>
+            </li>
+            <li className="story-step">
+              <span className="story-step-dot" aria-hidden="true" />
+              <p>
+                Today, we sponsor the education of more than 10 students, have reached over 100 families with love and financial assistance, support small livelihoods, encourage young talent and continue to build meaningful connections with people from different walks of life.
+              </p>
+              <div className="story-stats">
+                <div><strong>10+</strong><span>Students sponsored</span></div>
+                <div><strong>100+</strong><span>Families reached</span></div>
+              </div>
+            </li>
+          </ol>
+
+          <div className="story-beliefs">
+            <p>We believe that helping someone should never make them feel smaller.</p>
+            <p>Giving should never come with an expectation.</p>
+            <p>And kindness should never come at the cost of someone's dignity.</p>
           </div>
+
+          <p className="story-close">
+            The Roberts Charitable Trust is our way of choosing humanity, every single day.
+          </p>
+
+          <blockquote className="story-final">
+            <span className="story-final-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 5.1 3 1.5-1.8 3-3 5.1-3 3.7 0 5.9 3.8 4.4 7.3C19.5 16.4 12 21 12 21z" />
+              </svg>
+            </span>
+            We don't want people to remember us for how much we gave. We want them to remember how we made them feel.
+          </blockquote>
         </div>
       </section>
 

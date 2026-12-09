@@ -4,7 +4,7 @@ import SmartImage from '../components/SmartImage.jsx'
 import eduHelp from '../assets/impact/Edu-help12.PNG'
 import talent from '../assets/impact/Talent.PNG'
 import celeb from '../assets/impact/Celeb.PNG'
-import bajjiShop from '../assets/impact/bajji-shop.png'
+import flowerShop from '../assets/impact/flowershop.jpeg'
 import safeHomeShop from '../assets/impact/safe-home-shop.png'
 
 const stats = [
@@ -16,20 +16,20 @@ const stats = [
 const stories = [
   {
     images: [eduHelp],
-    title: 'Keeping a Little Girl in School',
-    text: "When her family could no longer afford the cost of schooling, this bright young girl was at risk of dropping out. Our financial aid now covers her school fees, uniforms, books and other essentials, so she can keep going to class with confidence. Today she studies with a smile on her face and big dreams ahead — proof that a little support can keep a child's education, and future, on track.",
+    title: 'Growing Together, One School Year at a Time',
+    text: "For the past three years, she has been a part of our journey. Today, she is in Class 2, and watching her grow, learn, and experience childhood is a joy of its own. For us, education is not just about paying fees or providing essentials; it's about being there, consistently, and reminding a little girl that her dreams matter. We don't want her to see this as help, but simply as people walking alongside her, cheering her on as she grows.",
     tag: 'Education Sponsorship',
   },
   {
-    images: [bajjiShop],
-    title: 'A Fresh Start Through a Bajji Shop',
-    text: 'We helped a physically challenged woman, who had been abandoned by her family, set up her own bajji stall. Through her hard work, she now earns around ₹700 a day — about ₹20,000 a month — and stands on her own feet.',
+    images: [flowerShop],
+    title: 'A Small Step Towards a Big Dream',
+    text: "A small step towards a big dream! We helped establish a flower shop for a woman battling cancer, creating an opportunity for her to pursue entrepreneurship and build an independent livelihood. Beyond extending support, the initiative was about empowering her to continue pursuing her aspirations, embrace new possibilities, and shape her own future with strength and determination. A reminder that circumstances need not define one's dreams. 🌸",
     tag: 'Livelihood Support',
   },
   {
     images: [talent],
-    title: 'Discovering Talent, Not Limits',
-    text: "We chose not to see him through his challenges. Instead, we sat beside a young man with a physical disability and asked a different question: what are you passionate about? By helping him discover his talents and nurture his dreams, we are supporting him to grow into who he truly wants to be — because every person deserves to be seen for their potential, not their limitations.",
+    title: 'Discovering Passion, Nurturing Possibilities',
+    text: " We believe everyone deserves the opportunity to discover their strengths, explore their interests, and pursue what brings them joy. Through our support and encouragement, we walk alongside him as he discovers his talents and nurtures his dreams. For us, it is not just about helping someone move forward, but about creating a space where people feel valued, included, and encouraged to become who they truly wish to be.Because everyone deserves to be seen for who they are, believed in, and given the space to flourish.",
     tag: 'Empowerment',
   },
   {
