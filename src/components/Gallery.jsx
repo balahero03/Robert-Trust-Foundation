@@ -31,36 +31,106 @@ const src = (id, small) => `/media/gallery/${id}${small ? '-sm' : ''}.webp`
 function Gallery() {
   const [open, setOpen] = useState(null) // index of the photo in the viewer
   const [progress, setProgress] = useState(0)
-  const [edges, setEdges] = useState({ start: true, end: false })
   const trackRef = useRef(null)
   const closeRef = useRef(null)
   const lastFocus = useRef(null)
+  const pausedRef = useRef(false)
+  const openRef = useRef(false)
+  openRef.current = open !== null
 
-  // Track scroll position for the progress bar and arrow states
-  useEffect(() => {
+  // Circular queue: the photos are rendered three times and the view is kept on the
+  // middle copy, jumping by one full set whenever it drifts into the outer copies.
+  const geometry = useCallback(() => {
     const track = trackRef.current
-    if (!track) return undefined
-    function update() {
-      const max = track.scrollWidth - track.clientWidth
-      const p = max > 0 ? track.scrollLeft / max : 1
-      setProgress(p)
-      setEdges({ start: track.scrollLeft <= 2, end: track.scrollLeft >= max - 2 })
-    }
-    update()
-    track.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      track.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
+    const items = track ? track.children : []
+    if (!track || items.length < photos.length * 2) return null
+    const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
+    const base = items[0].offsetLeft
+    const set = items[photos.length].offsetLeft - base
+    return { track, items, pad, base, set }
   }, [])
 
-  function slide(dir) {
+  useEffect(() => {
+    const g = geometry()
+    if (!g) return undefined
+    const { track } = g
+    track.scrollLeft = g.set
+
+    let settle
+    function recenter() {
+      const geo = geometry()
+      if (!geo) return
+      if (track.scrollLeft < geo.set * 0.5) track.scrollLeft += geo.set
+      else if (track.scrollLeft >= geo.set * 1.5) track.scrollLeft -= geo.set
+    }
+    function onScroll() {
+      const geo = geometry()
+      if (geo) {
+        const p = (((track.scrollLeft - geo.set) % geo.set) + geo.set) % geo.set
+        setProgress(p / geo.set)
+      }
+      clearTimeout(settle)
+      settle = setTimeout(recenter, 160)
+    }
+    function onResize() {
+      const geo = geometry()
+      if (geo) track.scrollLeft = geo.set + ((((track.scrollLeft - geo.set) % geo.set) + geo.set) % geo.set)
+    }
+    onScroll()
+    track.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => {
+      clearTimeout(settle)
+      track.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [geometry])
+
+  // Move to the next (dir = 1) or previous (dir = -1) photo
+  const slide = useCallback(
+    (dir) => {
+      const g = geometry()
+      if (!g) return
+      const { track, items, base } = g
+      const x = track.scrollLeft
+      let target = null
+      if (dir > 0) {
+        for (const li of items) {
+          const t = li.offsetLeft - base
+          if (t > x + 2) { target = t; break }
+        }
+      } else {
+        for (let i = items.length - 1; i >= 0; i--) {
+          const t = items[i].offsetLeft - base
+          if (t < x - 2) { target = t; break }
+        }
+      }
+      if (target === null) return
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      track.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' })
+    },
+    [geometry],
+  )
+
+  // Gentle autoplay, paused on hover, touch, keyboard focus, open viewer or when off screen
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     const track = trackRef.current
-    if (!track) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    track.scrollBy({ left: dir * track.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' })
-  }
+    if (!track) return undefined
+    let inView = false
+    const io = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { threshold: 0.3 })
+    io.observe(track)
+    const id = setInterval(() => {
+      if (inView && !pausedRef.current && !openRef.current && !document.hidden) slide(1)
+    }, 3500)
+    return () => {
+      clearInterval(id)
+      io.disconnect()
+    }
+  }, [slide])
+
+  const pause = () => { pausedRef.current = true }
+  const resume = () => { pausedRef.current = false }
 
   function onTrackKey(e) {
     if (e.key === 'ArrowRight') { e.preventDefault(); slide(1) }
@@ -111,10 +181,10 @@ function Gallery() {
             <p className="section-text">One person, one family, one act of kindness at a time.</p>
           </div>
           <div className="gallery-arrows">
-            <button type="button" className="gallery-arrow" onClick={() => slide(-1)} disabled={edges.start} aria-label="Previous photos">
+            <button type="button" className="gallery-arrow" onClick={() => slide(-1)} aria-label="Previous photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
             </button>
-            <button type="button" className="gallery-arrow" onClick={() => slide(1)} disabled={edges.end} aria-label="Next photos">
+            <button type="button" className="gallery-arrow" onClick={() => slide(1)} aria-label="Next photo">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
             </button>
           </div>
@@ -129,19 +199,39 @@ function Gallery() {
         aria-label="Photo gallery"
         tabIndex={0}
         onKeyDown={onTrackKey}
+        onMouseEnter={pause}
+        onMouseLeave={resume}
+        onTouchStart={pause}
+        onTouchEnd={resume}
+        onFocus={pause}
+        onBlur={resume}
       >
-        {photos.map((p, i) => (
-          <li key={p.id} style={{ '--ratio': p.w / p.h }}>
-            <button type="button" className="gallery-item" onClick={(e) => openAt(i, e)}>
-              <img src={src(p.id, true)} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
-            </button>
-          </li>
-        ))}
+        {[0, 1, 2].map((copy) =>
+          photos.map((p, i) => (
+            <li key={`${copy}-${p.id}`} style={{ '--ratio': p.w / p.h }} aria-hidden={copy !== 1 || undefined}>
+              <button
+                type="button"
+                className="gallery-item"
+                onClick={(e) => openAt(i, e)}
+                tabIndex={copy === 1 ? 0 : -1}
+              >
+                <img
+                  src={src(p.id, true)}
+                  alt={copy === 1 ? p.alt : ''}
+                  width={p.w}
+                  height={p.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+            </li>
+          )),
+        )}
       </ul>
 
       <div className="container">
         <div className="gallery-progress" aria-hidden="true">
-          <span style={{ transform: `scaleX(${Math.max(0.06, progress)})` }} />
+          <span style={{ transform: `scaleX(${(progress * (photos.length - 1) + 1) / photos.length})` }} />
         </div>
       </div>
 

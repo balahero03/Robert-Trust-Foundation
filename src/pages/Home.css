@@ -62,10 +62,11 @@
 }
 
 /* Video loading: a handwritten note that lifts away when the video is ready */
+/* Fixed and above the navbar, so the loader is the only thing on screen */
 .hero-note {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 1200;
   display: flex;
   flex-direction: column;
   align-items: center;

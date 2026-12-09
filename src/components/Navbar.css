@@ -4,6 +4,14 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: opacity 0.4s ease;
+}
+/* Hidden while the home page intro loader is on screen, then fades in */
+.intro-active .navbar {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
 }
 .navbar-inner {
   display: flex;
