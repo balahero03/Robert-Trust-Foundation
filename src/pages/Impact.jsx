@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 import SmartImage from '../components/SmartImage.jsx'
-import eduHelp from '../assets/impact/Edu-help12.PNG'
-import talent from '../assets/impact/Talent.PNG'
-import celeb from '../assets/impact/Celeb.PNG'
-import flowerShop from '../assets/impact/flowershop.jpeg'
-import safeHomeShop from '../assets/impact/safe-home-shop.png'
+import eduHelp from '../assets/impact/Edu-help12.webp'
+import talent from '../assets/impact/Talent.webp'
+import celeb from '../assets/impact/Celeb.webp'
+import flowerShop from '../assets/impact/flowershop.webp'
 
 const stats = [
   { value: 10, suffix: '+', label: 'Students', sub: 'Education sponsorship' },
@@ -36,12 +35,6 @@ const stories = [
     images: [celeb],
     title: 'Sharing Festivals, Sharing Joy',
     text: "For many people, festivals like Diwali can feel like just another lonely day. We make sure no one celebrates alone — we sit with them, share sweets and laugh together. It doesn't take a fortune to bring happiness; it only takes a little humanity and the willingness to show up.",
-    tag: 'Community Support',
-  },
-  {
-    images: [safeHomeShop],
-    title: 'A Safe Home and a New Beginning',
-    text: 'We helped build a safe new house for a differently-abled child whose fragile bones mean she must be lifted with care, replacing the unsafe thatched-roof home her family once lived in. We also set up a multipurpose shop to help a cancer patient manage her medical expenses.',
     tag: 'Community Support',
   },
 ]
