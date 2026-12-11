@@ -114,7 +114,7 @@ function Home() {
   return (
     <>
       <section className={`hero ${loader === 'show' ? 'is-loading' : ''}`}>
-        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="auto">
+        <video ref={videoRef} className="hero-video" autoPlay muted loop playsInline preload="auto" poster="/media/hero-poster.webp">
           <source src="/media/hero-video.webm" type="video/webm" />
           <source src="/media/hero-video.mp4" type="video/mp4" />
         </video>
@@ -244,10 +244,10 @@ function Home() {
           </div>
           <div className="founder-photos">
             <figure className="photo-polaroid">
-              <SmartImage src="/media/image1.png" alt="Shalini Robert" loading="eager" />
+              <SmartImage src="/media/image1.webp" alt="Shalini Robert" loading="eager" />
             </figure>
             <figure className="photo-arch">
-              <SmartImage src="/media/image2.png" alt="Shalini Robert at work" loading="eager" />
+              <SmartImage src="/media/image2.webp" alt="Shalini Robert at work" loading="eager" />
             </figure>
           </div>
         </div>

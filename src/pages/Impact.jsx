@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import CountUp from '../components/CountUp.jsx'
 import SmartImage from '../components/SmartImage.jsx'
-import eduHelp from '../assets/impact/Edu-help12.PNG'
-import talent from '../assets/impact/Talent.PNG'
-import celeb from '../assets/impact/Celeb.PNG'
-import flowerShop from '../assets/impact/flowershop.jpeg'
-import safeHomeShop from '../assets/impact/safe-home-shop.png'
+import eduHelp from '../assets/impact/Edu-help12.webp'
+import talent from '../assets/impact/Talent.webp'
+import celeb from '../assets/impact/Celeb.webp'
+import flowerShop from '../assets/impact/flowershop.webp'
+import safeHomeShop from '../assets/impact/safe-home-shop.webp'
 
 const stats = [
   { value: 10, suffix: '+', label: 'Students', sub: 'Education sponsorship' },

@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import SmartImage from '../components/SmartImage.jsx'
-import school from '../assets/initiatives/school.PNG'
-import family from '../assets/initiatives/family.jpeg'
-import women from '../assets/initiatives/women.PNG'
-import smallshop from '../assets/initiatives/smallshop.PNG'
-import care from '../assets/initiatives/care.jpeg'
-import talentsport from '../assets/initiatives/talentsport.png'
+import school from '../assets/initiatives/school.webp'
+import family from '../assets/initiatives/family.webp'
+import women from '../assets/initiatives/women.webp'
+import smallshop from '../assets/initiatives/smallshop.webp'
+import care from '../assets/initiatives/care.webp'
+import talentsport from '../assets/initiatives/talentsport.webp'
 
 const keyAreas = [
   {
